@@ -2,1713 +2,1384 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E2E3DD" />
   <title>MAGY'S — Salón de Belleza | Pizarrón de Citas</title>
-
-  <!-- Google Fonts: Marcellus & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================================
-       VARIABLES Y ESTILO BASE — MAGY'S SALÓN DE BELLEZA
-       ========================================================= */
     :root {
       --bg-greige: #E2E3DD;
-      --surface-board: #F3F2EC;
-      --surface-ivory: #FAF9F5;
+      --bg-greige-deep: #D7D8D0;
+      --board: #F3F2EC;
+      --board-hover: #ECEAE1;
       --gold: #C59E48;
-      --gold-dark: #A88435;
+      --gold-dark: #9F7C2F;
       --gold-soft: rgba(197, 158, 72, 0.14);
-      --gold-soft-strong: rgba(197, 158, 72, 0.24);
-      --line-board: #D5D2C6;
-      --line-gold: rgba(197, 158, 72, 0.45);
-      --text-main: #2E2B26;
-      --text-muted: #7A756B;
-      --sage: #5B7D63;
-      --sage-soft: rgba(91, 125, 99, 0.14);
-      --terracotta: #B25D52;
-      --terracotta-soft: rgba(178, 93, 82, 0.12);
-      --shadow-canvas: 0 18px 44px -18px rgba(46, 43, 38, 0.14),
-                       0 4px 12px -4px rgba(197, 158, 72, 0.10);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --font-display: 'Marcellus', Georgia, serif;
-      --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
-      --transition: 0.2s ease;
+      --gold-line: rgba(197, 158, 72, 0.28);
+      --ink: #2C2A24;
+      --ink-muted: #6C675C;
+      --ink-light: #969083;
+      --done-bg: #E7E8E1;
+      --done-accent: #6D7A63;
+      --warn-bg: #FAF0E1;
+      --warn-border: #C9823A;
+      --warn-ink: #8C4E16;
+      --wa: #2E6F52;
+      --wa-hover: #245A42;
+      --danger: #A6473E;
+      --shadow: 0 10px 30px rgba(44, 42, 36, 0.08);
+      --shadow-sm: 0 3px 10px rgba(44, 42, 36, 0.06);
+      --radius: 16px;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      margin: 0;
-      padding: 0;
+      font-family: 'Montserrat', sans-serif;
       background-color: var(--bg-greige);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.5;
+      background-image: radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.35), transparent 55%),
+                        radial-gradient(circle at 85% 100%, rgba(197, 158, 72, 0.08), transparent 45%);
+      color: var(--ink);
       min-height: 100vh;
-      overflow-x: hidden;
+      padding: 16px 14px 48px;
+      line-height: 1.4;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .container {
+    .app-shell {
       max-width: 920px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        padding: 36px 24px 56px;
-      }
-    }
-
-    /* =========================================================
-       ENCABEZADO DE MARCA
-       ========================================================= */
-    .app-header {
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 18px;
-      margin-bottom: 26px;
     }
 
-    @media (min-width: 720px) {
-      .app-header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 28px;
-      }
+    /* ENCABEZADO */
+    .header {
+      background: var(--board);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(197, 158, 72, 0.18);
+      border-radius: 12px;
+      pointer-events: none;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 14px;
-      user-select: none;
+      position: relative;
+      z-index: 1;
     }
 
-    .brand-logo-svg {
-      width: 62px;
-      height: 68px;
+    .brand-logo {
+      width: 52px;
+      height: 72px;
       flex-shrink: 0;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(28px, 4.5vw, 38px);
+    .brand-text h1 {
+      font-family: 'Marcellus', serif;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
       font-weight: 400;
-      line-height: 1;
+      color: var(--gold);
       letter-spacing: 0.08em;
-      color: var(--gold);
-    }
-
-    .brand-tagline {
-      margin: 5px 0 0;
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
+      line-height: 1;
     }
 
     .brand-subtitle {
-      margin: 4px 0 0;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.14em;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      color: var(--gold);
       text-transform: uppercase;
-      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
     }
 
-    .header-actions {
+    .brand-meta {
+      margin-top: 7px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
     }
 
-    /* Indicador de estado Firebase */
-    .sync-pill {
+    .phone-link {
+      color: var(--ink-muted);
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background-color: var(--surface-board);
-      border: 1px solid var(--line-board);
-      font-size: 11.5px;
+      gap: 4px;
       font-weight: 500;
-      color: var(--text-muted);
-      white-space: nowrap;
+    }
+
+    .phone-link:hover {
+      color: var(--gold-dark);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(197, 158, 72, 0.1);
+      font-size: 0.69rem;
+      font-weight: 500;
+      color: var(--ink-muted);
     }
 
     .sync-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background-color: var(--gold);
-      flex-shrink: 0;
-      transition: background-color var(--transition);
+      background: #B5AA92;
+      transition: background 0.3s;
     }
 
-    .sync-dot.online {
-      background-color: var(--sage);
-      box-shadow: 0 0 0 3px var(--sage-soft);
+    .sync-dot.online { background: var(--done-accent); }
+    .sync-dot.offline { background: var(--warn-border); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
     }
 
-    .sync-dot.offline {
-      background-color: var(--terracotta);
-      box-shadow: 0 0 0 3px var(--terracotta-soft);
-    }
-
-    /* Botones principales */
-    .btn-primary {
+    /* BOTONES */
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-dark);
-      background: linear-gradient(180deg, #CCA552 0%, #C59E48 100%);
-      color: var(--surface-ivory);
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      box-shadow: 0 4px 12px rgba(197, 158, 72, 0.28);
-      transition: all var(--transition);
-      min-height: 42px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(197, 158, 72, 0.32);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(180deg, #BE9642 0%, #A88435 100%);
-      box-shadow: 0 6px 16px rgba(168, 132, 53, 0.34);
+      background: var(--gold-dark);
       transform: translateY(-1px);
     }
 
-    .btn-primary:active {
-      transform: translateY(0);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line-gold);
-      background-color: var(--surface-ivory);
-      color: var(--text-main);
-      font-size: 12px;
-      font-weight: 500;
-      transition: all var(--transition);
-      min-height: 38px;
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--gold-soft);
+    .btn-outline {
+      background: transparent;
       border-color: var(--gold);
+      color: var(--gold-dark);
     }
 
-    .btn-danger {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--terracotta);
-      background-color: var(--terracotta);
-      color: var(--surface-ivory);
-      font-size: 12px;
-      font-weight: 500;
-      transition: all var(--transition);
-      min-height: 38px;
+    .btn-outline:hover {
+      background: var(--gold-soft);
     }
 
-    .btn-danger:hover {
-      background-color: #9A4D43;
-      border-color: #9A4D43;
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(44, 42, 36, 0.14);
+      color: var(--ink-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+      background: rgba(197, 158, 72, 0.06);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
     }
 
     .btn-danger-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(178, 93, 82, 0.45);
-      background-color: transparent;
-      color: var(--terracotta);
-      font-size: 12px;
-      font-weight: 500;
-      transition: all var(--transition);
-      min-height: 38px;
-    }
-
-    .btn-danger-ghost:hover {
-      background-color: var(--terracotta-soft);
-    }
-
-    /* Aviso discreto de permiso / conexión */
-    .alert-banner {
-      display: none;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      border-radius: var(--radius-md);
-      background-color: #F6ECEA;
-      border: 1px solid rgba(178, 93, 82, 0.4);
-      color: #78372F;
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-
-    .alert-banner.visible {
-      display: flex;
-    }
-
-    .alert-banner-close {
-      margin-left: auto;
-      border: none;
       background: transparent;
-      color: #78372F;
-      font-size: 16px;
-      line-height: 1;
-      padding: 2px 6px;
+      border-color: rgba(166, 71, 62, 0.35);
+      color: var(--danger);
     }
 
-    /* =========================================================
-       MARCO DE PIZARRÓN (DOBLE BORDE Y ESQUINAS DORADAS)
-       ========================================================= */
-    .board-frame {
-      position: relative;
-      background-color: var(--surface-board);
-      border: 1px solid var(--gold);
-      border-radius: var(--radius-lg);
-      padding: 6px;
-      box-shadow: var(--shadow-canvas);
-      margin-bottom: 28px;
+    .btn-danger-ghost:hover,
+    .btn-danger-solid {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
     }
 
-    .board-inner {
-      border: 1px solid var(--line-board);
-      border-radius: calc(var(--radius-lg) - 5px);
-      background-color: var(--surface-board);
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.74rem;
+    }
+
+    /* PIZARRÓN */
+    .board-card {
+      background: var(--board);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
       overflow: hidden;
-      position: relative;
     }
 
-    /* Esquinas decorativas finas en dorado */
-    .board-frame::before,
-    .board-frame::after {
-      content: '';
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--gold-dark);
-      border-style: solid;
-      pointer-events: none;
-    }
-
-    .board-frame::before {
-      top: 10px;
-      left: 10px;
-      border-width: 1.5px 0 0 1.5px;
-      border-radius: 3px 0 0 0;
-    }
-
-    .board-frame::after {
-      top: 10px;
-      right: 10px;
-      border-width: 1.5px 1.5px 0 0;
-      border-radius: 0 3px 0 0;
-    }
-
-    /* Barra superior del pizarrón */
     .board-toolbar {
-      padding: 20px 20px 16px;
-      border-bottom: 1.5px solid var(--line-gold);
-      background: linear-gradient(180deg, var(--surface-ivory) 0%, var(--surface-board) 100%);
+      padding: 16px 20px 14px;
+      border-bottom: 1.5px solid var(--gold-line);
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .board-toolbar {
-        padding: 22px 26px 18px;
-      }
-    }
-
-    .board-toolbar-top {
-      display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
     }
 
-    @media (min-width: 720px) {
-      .board-toolbar-top {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .date-nav {
+    .date-heading-group {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
     }
 
-    .date-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(20px, 3vw, 25px);
-      font-weight: 400;
-      color: var(--text-main);
-      line-height: 1.2;
-    }
-
-    .date-title::first-letter {
-      text-transform: uppercase;
-    }
-
-    .icon-circle-btn {
+    .nav-circle {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--line-gold);
-      background-color: var(--surface-ivory);
-      color: var(--text-main);
+      border: 1px solid var(--gold-line);
+      background: var(--board);
+      color: var(--gold-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
       flex-shrink: 0;
     }
 
-    .icon-circle-btn:hover {
-      background-color: var(--gold-soft);
+    .nav-circle:hover {
+      background: var(--gold-soft);
       border-color: var(--gold);
     }
 
-    .chip-today {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line-gold);
-      background-color: var(--gold-soft);
-      color: var(--gold-dark);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+    .date-title-wrap {
+      min-width: 0;
+    }
+
+    .date-label-eyebrow {
+      font-size: 0.65rem;
       text-transform: uppercase;
-      transition: all var(--transition);
-    }
-
-    .chip-today:hover {
-      background-color: var(--gold);
-      color: var(--surface-ivory);
-    }
-
-    /* Selector de vista */
-    .view-switcher {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 999px;
-      background-color: #E7E5DC;
-      border: 1px solid var(--line-board);
-      align-self: flex-start;
-    }
-
-    .view-tab {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-
-    .view-tab.active {
-      background-color: var(--gold);
-      color: var(--surface-ivory);
-      box-shadow: 0 2px 6px rgba(197, 158, 72, 0.3);
-    }
-
-    /* Buscador rápido */
-    .search-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
+      letter-spacing: 0.18em;
       color: var(--gold-dark);
-      opacity: 0.75;
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 34px 9px 36px;
-      border-radius: 999px;
-      border: 1px solid var(--line-board);
-      background-color: var(--surface-ivory);
-      font-size: 13px;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .search-input::placeholder {
-      color: #969084;
-    }
-
-    .search-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px var(--gold-soft);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-clear.visible {
-      display: inline-flex;
-    }
-
-    .board-count-badge {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--gold-dark);
-      background-color: var(--gold-soft);
-      border: 1px solid rgba(197, 158, 72, 0.25);
-      padding: 5px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Encabezado de las columnas del pizarrón */
-    .board-columns-head {
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      background-color: rgba(213, 210, 198, 0.34);
-      border-bottom: 1px solid var(--line-gold);
-      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
     }
 
-    @media (min-width: 640px) {
-      .board-columns-head {
-        grid-template-columns: 122px 1fr;
-      }
-    }
-
-    .col-time-head {
-      padding: 9px 12px;
-      border-right: 1.5px solid var(--line-gold);
-      text-align: center;
-    }
-
-    .col-info-head {
-      padding: 9px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .col-info-hint {
+    .date-title {
+      font-family: 'Marcellus', serif;
+      font-size: clamp(1.18rem, 3.2vw, 1.5rem);
       font-weight: 400;
-      letter-spacing: 0.08em;
-      text-transform: none;
-      color: var(--text-muted);
-      font-size: 10.5px;
-      display: none;
+      color: var(--ink);
+      text-transform: capitalize;
     }
 
-    @media (min-width: 600px) {
-      .col-info-hint {
-        display: inline;
-      }
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Renglones del pizarrón */
-    .board-rows {
-      background-color: var(--surface-board);
+    .day-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      background: rgba(226, 227, 221, 0.42);
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+
+    .stat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .stat-dot.done { background: var(--done-accent); }
+    .stat-dot.warn { background: var(--warn-border); }
+
+    /* LÍNEAS DEL PIZARRÓN */
+    .board-lines {
+      position: relative;
+      padding-left: 0;
     }
 
     .board-row {
       display: grid;
-      grid-template-columns: 92px 1fr;
-      min-height: 54px;
-      border-bottom: 1px solid var(--line-board);
-      transition: background-color var(--transition);
+      grid-template-columns: 112px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 68px;
+      padding: 12px 18px 12px 14px;
+      border-bottom: 1px solid var(--gold-line);
+      position: relative;
+      transition: background 0.18s ease;
     }
 
-    @media (min-width: 640px) {
-      .board-row {
-        grid-template-columns: 122px 1fr;
-      }
+    .board-row:last-child {
+      border-bottom: none;
     }
 
-    .board-row.filled:hover {
-      background-color: rgba(197, 158, 72, 0.055);
+    /* Guía vertical del pizarrón */
+    .board-row::before {
+      content: '';
+      position: absolute;
+      left: 118px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(197, 158, 72, 0.25);
+      pointer-events: none;
     }
 
-    .board-row.completed {
-      background-color: rgba(91, 125, 99, 0.04);
+    .board-row:hover {
+      background: var(--board-hover);
     }
 
-    .board-row.completed .row-time-main,
-    .board-row.completed .client-name,
-    .board-row.completed .service-badge,
-    .board-row.completed .client-note {
-      opacity: 0.58;
+    .board-row.has-conflict {
+      background: rgba(201, 130, 58, 0.08);
+      box-shadow: inset 3px 0 0 var(--warn-border);
     }
 
-    .board-row.completed .client-name {
+    .board-row.is-done {
+      background: var(--done-bg);
+    }
+
+    .board-row.is-done .row-client,
+    .board-row.is-done .row-service {
       text-decoration: line-through;
-      text-decoration-color: var(--sage);
+      color: var(--ink-light);
     }
 
-    .board-row.empty {
-      cursor: pointer;
+    .board-row.is-done .row-time-main {
+      color: var(--ink-light);
     }
 
-    .board-row.empty:hover {
-      background-color: rgba(197, 158, 72, 0.06);
-    }
-
-    .row-time-col {
-      border-right: 1.5px solid var(--line-gold);
-      padding: 10px 8px;
+    .row-time {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 2px;
+      align-items: flex-end;
+      padding-right: 14px;
+      text-align: right;
     }
 
     .row-time-main {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-main);
+      font-family: 'Marcellus', serif;
+      font-size: 0.98rem;
+      color: var(--gold-dark);
+      letter-spacing: 0.02em;
       white-space: nowrap;
     }
 
-    @media (min-width: 640px) {
-      .row-time-main {
-        font-size: 12.5px;
-      }
+    .row-time-end {
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
     }
 
-    .row-date-sub {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--gold-dark);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .row-content-col {
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .row-info {
       min-width: 0;
+      padding-left: 8px;
+      cursor: pointer;
     }
 
-    @media (min-width: 640px) {
-      .row-content-col {
-        padding: 10px 18px;
-      }
-    }
-
-    .row-main-info {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    /* Botón circular pendiente / completada */
-    .status-toggle {
-      width: 22px;
-      height: 22px;
-      margin-top: 1px;
-      border-radius: 50%;
-      border: 1.6px solid var(--gold);
-      background-color: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      padding: 0;
-      color: var(--surface-ivory);
-      transition: all var(--transition);
-    }
-
-    .status-toggle:hover {
-      background-color: var(--gold-soft);
-    }
-
-    .status-toggle.is-done {
-      background-color: var(--sage);
-      border-color: var(--sage);
-    }
-
-    .client-block {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .client-top-line {
+    .row-top-line {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 10px;
+      align-items: baseline;
+      gap: 7px 10px;
     }
 
-    .client-name {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-main);
+    .row-client {
+      font-family: 'Marcellus', serif;
+      font-size: 1.08rem;
+      color: var(--ink);
       word-break: break-word;
     }
 
-    .service-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background-color: var(--gold-soft);
-      border: 1px solid rgba(197, 158, 72, 0.34);
-      color: var(--gold-dark);
-      font-size: 11px;
+    .row-service {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
       font-weight: 500;
-      white-space: nowrap;
     }
 
-    .client-note {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      line-height: 1.35;
+    .row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.67rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+
+    .badge-duration {
+      background: rgba(197, 158, 72, 0.11);
+      color: var(--gold-dark);
+      border-color: rgba(197, 158, 72, 0.25);
+    }
+
+    .badge-conflict {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: rgba(201, 130, 58, 0.45);
+    }
+
+    .badge-done {
+      background: rgba(109, 122, 99, 0.14);
+      color: #4D5944;
+      border-color: rgba(109, 122, 99, 0.3);
+    }
+
+    .row-notes {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-top: 3px;
       word-break: break-word;
     }
 
     .row-actions {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
-    .action-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
+    /* Botón rápido Terminada */
+    .quick-done-btn {
+      font-family: 'Montserrat', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--gold-dark);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .quick-done-btn:hover {
+      background: var(--gold-soft);
+    }
+
+    .quick-done-btn.checked {
+      background: var(--done-accent);
+      border-color: var(--done-accent);
+      color: #fff;
+    }
+
+    .quick-done-btn.checked:hover {
+      background: #596550;
+    }
+
+    .quick-check {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition);
+      font-size: 0.62rem;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
-    .action-icon-btn:hover {
-      background-color: var(--gold-soft);
-      color: var(--text-main);
+    .quick-done-btn.checked .quick-check {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.85);
     }
 
-    .action-icon-btn.delete:hover {
-      background-color: var(--terracotta-soft);
-      color: var(--terracotta);
-    }
-
-    .empty-row-hint {
-      font-size: 12px;
-      color: #9C9688;
-      font-style: italic;
-      opacity: 0;
-      transition: opacity var(--transition);
-      pointer-events: none;
-    }
-
-    .board-row.empty:hover .empty-row-hint,
-    .board-row.empty:focus-visible .empty-row-hint {
-      opacity: 1;
-    }
-
-    @media (hover: none) {
-      .board-row.empty .empty-row-hint {
-        opacity: 0.42;
-      }
-    }
-
-    /* Separador de fecha dentro de la vista "Próximas (todas)" */
-    .group-date-bar {
-      padding: 8px 16px;
-      background-color: #EAE8DF;
-      border-bottom: 1px solid var(--line-gold);
-      display: flex;
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 158, 72, 0.35);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink-muted);
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .section-divider {
+      padding: 6px 20px;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      color: var(--ink-light);
+      background: rgba(226, 227, 221, 0.55);
+      border-bottom: 1px solid var(--gold-line);
+      font-weight: 600;
+    }
+
+    /* Renglones vacíos tipo pizarrón */
+    .board-row.empty-line {
+      min-height: 54px;
+      cursor: pointer;
+      grid-template-columns: 112px minmax(0, 1fr);
+    }
+
+    .empty-hint {
+      padding-left: 8px;
+      font-size: 0.78rem;
+      color: rgba(108, 103, 92, 0.42);
+      font-style: italic;
+      transition: color 0.18s;
+    }
+
+    .board-row.empty-line:hover .empty-hint {
       color: var(--gold-dark);
     }
 
-    .group-date-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--gold);
-    }
-
-    /* Mensaje cuando no hay coincidencias de búsqueda */
-    .empty-search-msg {
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-      border-bottom: 1px solid var(--line-board);
-    }
-
-    /* =========================================================
-       CALENDARIO MENSUAL (PARTE INFERIOR)
-       ========================================================= */
+    /* CALENDARIO */
     .calendar-card {
-      background-color: var(--surface-board);
-      border: 1px solid var(--line-gold);
-      border-radius: var(--radius-lg);
-      padding: 22px 18px 20px;
-      box-shadow: var(--shadow-canvas);
+      background: var(--board);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px 16px;
     }
 
-    @media (min-width: 640px) {
-      .calendar-card {
-        padding: 26px 28px 22px;
-      }
-    }
-
-    .calendar-header {
+    .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .calendar-kicker {
-      margin: 0 0 2px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
+    .cal-month-title {
+      font-family: 'Marcellus', serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+      text-transform: capitalize;
     }
 
-    .calendar-month-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(21px, 3vw, 25px);
-      font-weight: 400;
-      color: var(--text-main);
-    }
-
-    .calendar-month-title::first-letter {
-      text-transform: uppercase;
-    }
-
-    .calendar-controls {
+    .cal-nav {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .calendar-weekdays {
+    .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       margin-bottom: 6px;
       text-align: center;
-    }
-
-    .calendar-weekdays span {
-      font-size: 10px;
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--gold-dark);
-      padding: 6px 0;
     }
 
-    .calendar-grid {
+    .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 5px;
     }
 
     .cal-day {
-      position: relative;
-      height: 48px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      background-color: transparent;
+      aspect-ratio: 1 / 0.88;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(197, 158, 72, 0.15);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 13.5px;
-      color: var(--text-main);
-      transition: all var(--transition);
-    }
-
-    @media (min-width: 640px) {
-      .cal-day {
-        height: 52px;
-        font-size: 14px;
-      }
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
     }
 
     .cal-day:hover {
-      background-color: var(--gold-soft);
+      border-color: var(--gold);
+      background: var(--gold-soft);
     }
 
-    .cal-day.outside {
-      color: rgba(122, 117, 107, 0.42);
+    .cal-day.other-month {
+      opacity: 0.34;
     }
 
     .cal-day.today {
       border-color: var(--gold);
-      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(197, 158, 72, 0.45);
     }
 
     .cal-day.selected {
-      background-color: var(--gold);
-      border-color: var(--gold-dark);
-      color: var(--surface-ivory);
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
       font-weight: 600;
-      box-shadow: 0 3px 10px rgba(197, 158, 72, 0.34);
+      box-shadow: 0 4px 10px rgba(197, 158, 72, 0.32);
     }
 
-    .cal-day-markers {
+    .cal-dots {
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 3px;
-      min-height: 10px;
+      min-height: 6px;
     }
 
     .cal-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background-color: var(--gold);
+      background: var(--gold);
     }
 
-    .cal-dot.all-done {
-      background-color: var(--sage);
+    .cal-dot.done {
+      background: var(--done-accent);
     }
 
-    .cal-day.selected .cal-dot,
-    .cal-day.selected .cal-dot.all-done {
-      background-color: var(--surface-ivory);
+    .cal-dot.warn {
+      background: var(--warn-border);
     }
 
-    .cal-count-pill {
-      font-size: 9px;
-      font-weight: 600;
-      line-height: 1;
-      padding: 1px 4px;
-      border-radius: 999px;
-      background-color: var(--gold-soft-strong);
-      color: var(--gold-dark);
+    .cal-day.selected .cal-dot {
+      background: #fff;
     }
 
-    .cal-count-pill.all-done {
-      background-color: var(--sage-soft);
-      color: var(--sage);
-    }
-
-    .cal-day.selected .cal-count-pill {
-      background-color: rgba(250, 249, 245, 0.25);
-      color: var(--surface-ivory);
-    }
-
-    /* Resumen mensual */
-    .calendar-summary {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line-board);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .calendar-summary {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .stat-box {
-      background-color: var(--surface-ivory);
-      border: 1px solid var(--line-board);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    .stat-value {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 22px;
-      line-height: 1.1;
-      color: var(--text-main);
-    }
-
-    .stat-value.gold {
-      color: var(--gold-dark);
-    }
-
-    .stat-value.sage {
-      color: var(--sage);
-    }
-
-    .stat-label {
-      display: block;
-      margin-top: 3px;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* =========================================================
-       PIE DE PÁGINA
-       ========================================================= */
-    .app-footer {
-      margin-top: 26px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(197, 158, 72, 0.28);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-    }
-
-    @media (min-width: 640px) {
-      .app-footer {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-      }
-    }
-
-    .footer-utils {
+    .cal-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gold-line);
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
     }
 
-    .footer-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
     }
 
-    /* =========================================================
-       MODALES (AGREGAR/EDITAR Y CONFIRMAR ELIMINACIÓN)
-       ========================================================= */
+    /* MODALES */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background-color: rgba(46, 43, 38, 0.42);
+      background: rgba(44, 42, 36, 0.45);
       backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
+      z-index: 1000;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
+    .modal {
+      background: var(--board);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
       width: 100%;
       max-width: 500px;
       max-height: 92vh;
       overflow-y: auto;
-      background-color: var(--surface-board);
-      border: 1px solid var(--gold);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 60px rgba(46, 43, 38, 0.25);
-      animation: modalIn 0.2s ease;
+      box-shadow: 0 22px 60px rgba(30, 28, 22, 0.25);
+      padding: 20px;
+      position: relative;
     }
 
-    .modal-card.small {
-      max-width: 390px;
-    }
-
-    @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .modal-accent {
-      height: 4px;
-      background: linear-gradient(90deg, rgba(197, 158, 72, 0.35), var(--gold), rgba(197, 158, 72, 0.35));
-    }
-
-    .modal-body {
-      padding: 22px;
+    .modal.modal-share {
+      max-width: 540px;
     }
 
     .modal-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--gold-line);
     }
 
-    .modal-kicker {
-      margin: 0 0 2px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+    .modal-header h2 {
+      font-family: 'Marcellus', serif;
+      font-size: 1.32rem;
+      font-weight: 400;
       color: var(--gold-dark);
     }
 
-    .modal-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 23px;
-      font-weight: 400;
-      color: var(--text-main);
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .form-group {
-      margin-bottom: 15px;
+    .close-btn:hover {
+      background: var(--gold-soft);
+      color: var(--ink);
     }
 
-    .form-row-2 {
+    .form-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    @media (min-width: 480px) {
-      .form-row-2 {
-        grid-template-columns: 1fr 1fr;
-      }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
     }
 
-    .form-label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 10.5px;
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--gold-dark);
+      color: var(--ink-muted);
     }
 
-    .form-control {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line-board);
-      background-color: var(--surface-ivory);
-      color: var(--text-main);
-      font-size: 13.5px;
+    input[type="text"],
+    input[type="date"],
+    input[type="tel"],
+    select,
+    textarea {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid rgba(197, 158, 72, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
       outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+      transition: border-color 0.18s, box-shadow 0.18s;
     }
 
-    .form-control:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px var(--gold-soft);
+      box-shadow: 0 0 0 3px rgba(197, 158, 72, 0.18);
     }
 
-    textarea.form-control {
+    textarea {
       resize: vertical;
-      min-height: 68px;
+      min-height: 66px;
     }
 
-    .chips-wrap {
+    /* Selector AM/PM */
+    .time-picker-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-colon {
+      font-family: 'Marcellus', serif;
+      font-size: 1.2rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .ampm-toggle {
+      display: inline-flex;
+      border: 1px solid rgba(197, 158, 72, 0.55);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      height: 41px;
+    }
+
+    .ampm-btn {
+      font-family: 'Montserrat', sans-serif;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ampm-btn.active {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .service-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
-    .service-chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--line-gold);
-      background-color: var(--surface-ivory);
-      color: var(--text-muted);
-      font-size: 11px;
+    .chip {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-line);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+    }
+
+    .helper-text {
+      font-size: 0.72rem;
+      color: var(--gold-dark);
       font-weight: 500;
-      transition: all var(--transition);
+      margin-top: 2px;
     }
 
-    .service-chip:hover {
-      background-color: var(--gold-soft);
-      color: var(--text-main);
+    /* Alerta de empalme */
+    .conflict-alert {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--warn-ink);
     }
 
-    .service-chip.active {
-      background-color: var(--gold);
-      border-color: var(--gold-dark);
-      color: var(--surface-ivory);
+    .conflict-alert.visible {
+      display: block;
+    }
+
+    .conflict-alert strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.8rem;
+    }
+
+    .conflict-alert ul {
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .modal-footer {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line-board);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gold-line);
     }
 
     .modal-footer-right {
       display: flex;
-      align-items: center;
       gap: 8px;
       margin-left: auto;
     }
 
-    /* =========================================================
-       TOAST (ESQUINA INFERIOR DERECHA)
-       ========================================================= */
-    .toast-container {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 200;
+    /* Modal de confirmación / compartir */
+    .share-preview-wrap {
+      background: var(--bg-greige-deep);
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px solid var(--gold-line);
+    }
+
+    .share-preview-wrap canvas {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(44, 42, 36, 0.14);
+      display: block;
+    }
+
+    .share-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      pointer-events: none;
     }
 
+    .share-actions-grid .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .share-tip {
+      margin-top: 10px;
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Toast */
     .toast {
-      pointer-events: auto;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #F8F7F2;
       padding: 11px 16px;
-      border-radius: var(--radius-md);
-      background-color: var(--text-main);
-      color: var(--surface-ivory);
-      border-left: 3px solid var(--gold);
-      font-size: 12.5px;
-      font-weight: 500;
-      box-shadow: 0 10px 26px rgba(46, 43, 38, 0.24);
-      animation: toastIn 0.25s ease;
-      max-width: 320px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+      max-width: calc(100vw - 24px);
     }
 
-    .toast.success {
-      border-left-color: var(--sage);
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
     }
 
-    .toast.error {
-      border-left-color: var(--terracotta);
+    .toast-undo {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    @keyframes toastIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* =========================================================
-       ESTILOS DE IMPRESIÓN
-       ========================================================= */
-    @media print {
-      body {
-        background-color: #FFFFFF !important;
-        color: #1F1D19 !important;
-      }
-
-      .container {
-        max-width: 100% !important;
-        padding: 0 !important;
-      }
-
-      .no-print,
-      .header-actions,
-      .calendar-card,
-      .app-footer,
-      .row-actions,
-      .search-row,
-      .view-switcher,
-      .chip-today,
-      .icon-circle-btn,
-      .alert-banner,
-      .empty-row-hint,
-      .toast-container {
-        display: none !important;
-      }
-
-      .board-frame {
-        box-shadow: none !important;
-        border: 1.5px solid #C59E48 !important;
-        padding: 4px !important;
-      }
-
-      .board-inner {
-        background: #FFFFFF !important;
-      }
-
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      body { padding: 10px 10px 40px; }
+      .header { padding: 14px 14px; }
+      .header-actions { width: 100%; }
+      .header-actions .btn-primary { width: 100%; }
+      .board-toolbar { padding: 14px 12px; }
       .board-row {
-        background: #FFFFFF !important;
-        page-break-inside: avoid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        padding: 11px 12px 11px 10px;
+        gap: 8px;
       }
+      .board-row::before { left: 94px; }
+      .row-time { padding-right: 10px; }
+      .row-time-main { font-size: 0.88rem; }
+      .row-actions {
+        grid-column: 2;
+        padding-left: 8px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+      }
+      .board-row.empty-line {
+        grid-template-columns: 82px minmax(0, 1fr);
+      }
+      .form-grid { grid-template-columns: 1fr; }
+      .share-actions-grid { grid-template-columns: 1fr; }
+      .share-actions-grid .span-2 { grid-column: auto; }
+      .cal-day { min-height: 40px; font-size: 0.76rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- ==================== ENCABEZADO ==================== -->
-    <header class="app-header">
+  <div class="app-shell">
+    <!-- ENCABEZADO -->
+    <header class="header">
       <div class="brand">
-        <!-- Logotipo SVG minimalista de línea continua en dorado mate -->
-        <svg
-          class="brand-logo-svg"
-          viewBox="0 0 110 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-label="Logotipo MAGY'S Salón de Belleza"
-        >
-          <path
-            d="M84 16 C69 16, 56 26, 44 37 C36 44, 28 48, 22 48 C18 48, 16 45, 19 42 C23 38, 30 43, 30 49 C30 56, 26 62, 26 68 C26 73, 31 75, 34 72 C36 70, 35 67, 33 67 C31 67, 31 71, 35 73 C39 75, 42 75, 46 74 C44 77, 38 79, 34 79 C37 82, 43 82, 46 80 C43 84, 38 85, 36 88 C34 91, 38 96, 45 96 C54 96, 62 88, 66 79 C70 69, 71 57, 65 51 C59 45, 51 50, 52 58 C53 67, 63 72, 65 81 C67 89, 57 98, 49 102 C41 106, 36 111, 41 118"
-            stroke="#C59E48"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M34 78 C38 77, 42 77, 45 78"
-            stroke="#C59E48"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
+        <svg class="brand-logo" viewBox="0 0 128 192" fill="none" aria-hidden="true">
+          <path id="svgLogoMain" d="" stroke="#C59E48" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="svgLogoLip" d="" stroke="#C59E48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-
         <div class="brand-text">
-          <h1 class="brand-name">MAGY&#8217;S</h1>
-          <p class="brand-tagline">Salón de Belleza</p>
-          <p class="brand-subtitle">Pizarrón de Citas</p>
+          <h1>MAGY’S</h1>
+          <div class="brand-subtitle">Salón de Belleza</div>
+          <div class="brand-meta">
+            <a class="phone-link" href="tel:6611367144" title="Llamar al salón">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              661 136 7144
+            </a>
+            <span class="sync-badge">
+              <span id="syncDot" class="sync-dot"></span>
+              <span id="syncText">Conectando...</span>
+            </span>
+          </div>
         </div>
       </div>
 
       <div class="header-actions">
-        <div class="sync-pill" id="syncPill" title="Estado de conexión con Firebase">
-          <span class="sync-dot" id="syncDot"></span>
-          <span id="syncText">Conectando...</span>
-        </div>
-
-        <button type="button" class="btn-primary" id="btnOpenNew">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-          <span>Agendar Cita</span>
+        <button id="btnNewAppt" class="btn btn-primary" type="button">
+          <span>＋</span> Nueva cita
         </button>
       </div>
     </header>
 
-    <!-- Aviso discreto para errores de permisos / red -->
-    <div class="alert-banner" id="alertBanner" role="alert">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0; margin-top:1px;">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 8v5M12 16h.01" stroke-linecap="round" />
-      </svg>
-      <div id="alertBannerText"></div>
-      <button type="button" class="alert-banner-close" id="btnCloseAlert" aria-label="Cerrar aviso">&times;</button>
-    </div>
-
-    <!-- ==================== PIZARRÓN PRINCIPAL ==================== -->
-    <main class="board-frame" id="boardSection">
-      <div class="board-inner">
-        <div class="board-toolbar">
-          <div class="board-toolbar-top">
-            <div class="date-nav">
-              <button type="button" class="icon-circle-btn" id="btnPrevDay" aria-label="Día anterior" title="Día anterior">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-              </button>
-              <h2 class="date-title" id="boardDateTitle">Cargando fecha...</h2>
-              <button type="button" class="icon-circle-btn" id="btnNextDay" aria-label="Día siguiente" title="Día siguiente">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </button>
-              <button type="button" class="chip-today" id="btnTodayTop">Hoy</button>
-            </div>
-
-            <div class="view-switcher" role="tablist" aria-label="Selector de vista">
-              <button type="button" class="view-tab active" id="tabDay" role="tab" aria-selected="true">
-                Día seleccionado
-              </button>
-              <button type="button" class="view-tab" id="tabAll" role="tab" aria-selected="false">
-                Próximas (todas)
-              </button>
-            </div>
+    <!-- PIZARRÓN DE CITAS -->
+    <section class="board-card" aria-label="Pizarrón de citas">
+      <div class="board-toolbar">
+        <div class="date-heading-group">
+          <button id="btnPrevDay" class="nav-circle" type="button" aria-label="Día anterior">‹</button>
+          <div class="date-title-wrap">
+            <div id="dateEyebrow" class="date-label-eyebrow">Pizarrón del día</div>
+            <h2 id="dateTitle" class="date-title">—</h2>
           </div>
-
-          <div class="search-row">
-            <div class="search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <input
-                type="text"
-                class="search-input"
-                id="searchInput"
-                placeholder="Buscar por nombre de clienta o tipo de cita..."
-              />
-              <button type="button" class="search-clear" id="btnClearSearch" aria-label="Limpiar búsqueda">&times;</button>
-            </div>
-            <span class="board-count-badge" id="boardCountBadge">0 citas</span>
-          </div>
+          <button id="btnNextDay" class="nav-circle" type="button" aria-label="Día siguiente">›</button>
         </div>
 
-        <!-- Encabezado de columnas del pizarrón -->
-        <div class="board-columns-head">
-          <div class="col-time-head">Hora</div>
-          <div class="col-info-head">
-            <span>Clienta y Servicio</span>
-            <span class="col-info-hint">Haz clic en un renglón vacío para agendar</span>
-          </div>
-        </div>
-
-        <!-- Renglones generados dinámicamente -->
-        <div class="board-rows" id="boardRows"></div>
-      </div>
-    </main>
-
-    <!-- ==================== CALENDARIO MENSUAL ==================== -->
-    <section class="calendar-card" aria-label="Calendario mensual de citas">
-      <div class="calendar-header">
-        <div>
-          <p class="calendar-kicker">Calendario Mensual</p>
-          <h3 class="calendar-month-title" id="calendarMonthTitle">Diciembre 2026</h3>
-        </div>
-        <div class="calendar-controls">
-          <button type="button" class="chip-today" id="btnGoTodayCal">Ir a hoy</button>
-          <button type="button" class="icon-circle-btn" id="btnPrevMonth" aria-label="Mes anterior">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
+        <div class="toolbar-right">
+          <button id="btnSortToggle" class="btn btn-ghost btn-sm" type="button" title="Cambiar orden de horarios">
+            ↑ Próxima arriba
           </button>
-          <button type="button" class="icon-circle-btn" id="btnNextMonth" aria-label="Mes siguiente">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
+          <button id="btnGoToday" class="btn btn-outline btn-sm" type="button">Hoy</button>
         </div>
       </div>
 
-      <!-- Días de la semana (Lun a Dom) -->
-      <div class="calendar-weekdays">
-        <span>LUN</span>
-        <span>MAR</span>
-        <span>MIÉ</span>
-        <span>JUE</span>
-        <span>VIE</span>
-        <span>SÁB</span>
-        <span>DOM</span>
-      </div>
-
-      <div class="calendar-grid" id="calendarGrid"></div>
-
-      <!-- Resumen mensual -->
-      <div class="calendar-summary">
-        <div class="stat-box">
-          <span class="stat-value" id="statMonthTotal">0</span>
-          <span class="stat-label">Total del mes</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value gold" id="statMonthPending">0</span>
-          <span class="stat-label">Pendientes del mes</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value sage" id="statMonthDone">0</span>
-          <span class="stat-label">Completadas del mes</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value" id="statDaySelected">0</span>
-          <span class="stat-label">Día seleccionado</span>
-        </div>
-      </div>
+      <div id="dayStats" class="day-stats"></div>
+      <div id="boardLines" class="board-lines"></div>
     </section>
 
-    <!-- ==================== PIE DE PÁGINA ==================== -->
-    <footer class="app-footer">
-      <div class="footer-utils">
-        <button type="button" class="btn-secondary" id="btnExportJson">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>Exportar respaldo (JSON)</span>
-        </button>
+    <!-- CALENDARIO MENSUAL -->
+    <section class="calendar-card" aria-label="Calendario mensual">
+      <div class="cal-header">
+        <h3 id="calMonthTitle" class="cal-month-title">—</h3>
+        <div class="cal-nav">
+          <button id="btnPrevMonth" class="nav-circle" type="button" aria-label="Mes anterior">‹</button>
+          <button id="btnCalToday" class="btn btn-ghost btn-sm" type="button">Hoy</button>
+          <button id="btnNextMonth" class="nav-circle" type="button" aria-label="Mes siguiente">›</button>
+        </div>
+      </div>
 
-        <button type="button" class="btn-secondary" id="btnPrintBoard">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" />
-          </svg>
-          <span>Imprimir pizarrón</span>
-        </button>
+      <div class="cal-weekdays">
+        <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
       </div>
-      <div class="footer-note">
-        MAGY&#8217;S Salón de Belleza &middot; Sincronizado con Firebase
+      <div id="calGrid" class="cal-grid"></div>
+
+      <div class="cal-footer">
+        <div class="legend">
+          <span class="stat-pill"><span class="stat-dot"></span> Pendiente</span>
+          <span class="stat-pill"><span class="stat-dot warn"></span> Posible empalme</span>
+          <span class="stat-pill"><span class="stat-dot done"></span> Solo terminadas</span>
+        </div>
+        <div id="monthSummary">—</div>
       </div>
-    </footer>
+    </section>
   </div>
 
-  <!-- ==================== MODAL: AGREGAR / EDITAR CITA ==================== -->
-  <div class="modal-backdrop" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-accent"></div>
-      <div class="modal-body">
-        <div class="modal-header">
-          <div>
-            <p class="modal-kicker">Pizarrón de Citas</p>
-            <h3 class="modal-title" id="modalTitle">Agendar Cita</h3>
-          </div>
-          <button type="button" class="icon-circle-btn" id="btnCloseModal" aria-label="Cerrar">&times;</button>
+  <!-- MODAL: AGREGAR / EDITAR CITA -->
+  <div id="apptModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nueva cita</h2>
+        <button id="btnCloseApptModal" class="close-btn" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <form id="apptForm">
+        <div class="form-group">
+          <label for="inputNombre">Nombre de la clienta *</label>
+          <input id="inputNombre" type="text" placeholder="Ej. Laura Hernández" required maxlength="80" />
         </div>
 
-        <form id="appointmentForm">
-          <input type="hidden" id="fieldId" />
-
+        <div class="form-grid">
           <div class="form-group">
-            <label class="form-label" for="fieldNombre">Nombre de la clienta *</label>
-            <input
-              type="text"
-              class="form-control"
-              id="fieldNombre"
-              required
-              placeholder="Ej. Sofía Herrera"
-              autocomplete="off"
-            />
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label class="form-label" for="fieldFecha">Fecha *</label>
-              <input type="date" class="form-control" id="fieldFecha" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="fieldHora">Hora (opcional)</label>
-              <input type="time" class="form-control" id="fieldHora" />
-            </div>
+            <label for="inputFecha">Fecha *</label>
+            <input id="inputFecha" type="date" required />
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="fieldTipo">Tipo de cita *</label>
-            <input
-              type="text"
-              class="form-control"
-              id="fieldTipo"
-              list="serviciosList"
-              required
-              placeholder="Selecciona o escribe un servicio..."
-              autocomplete="off"
-            />
-            <datalist id="serviciosList">
-              <option value="Manicure"></option>
-              <option value="Pedicure"></option>
-              <option value="Gelish"></option>
-              <option value="Uñas acrílicas"></option>
-              <option value="Retoque de uñas"></option>
-              <option value="Corte de cabello"></option>
-              <option value="Tinte / Color"></option>
-              <option value="Peinado"></option>
-              <option value="Tratamiento capilar"></option>
-              <option value="Cejas / Pestañas"></option>
-              <option value="Maquillaje"></option>
-              <option value="Otro"></option>
-            </datalist>
-            <div class="chips-wrap" id="serviceChips">
-              <button type="button" class="service-chip" data-value="Manicure">Manicure</button>
-              <button type="button" class="service-chip" data-value="Pedicure">Pedicure</button>
-              <button type="button" class="service-chip" data-value="Gelish">Gelish</button>
-              <button type="button" class="service-chip" data-value="Uñas acrílicas">Uñas acrílicas</button>
-              <button type="button" class="service-chip" data-value="Retoque de uñas">Retoque de uñas</button>
-              <button type="button" class="service-chip" data-value="Corte de cabello">Corte de cabello</button>
-              <button type="button" class="service-chip" data-value="Tinte / Color">Tinte / Color</button>
-              <button type="button" class="service-chip" data-value="Peinado">Peinado</button>
-              <button type="button" class="service-chip" data-value="Tratamiento capilar">Tratamiento capilar</button>
-              <button type="button" class="service-chip" data-value="Cejas / Pestañas">Cejas / Pestañas</button>
-              <button type="button" class="service-chip" data-value="Maquillaje">Maquillaje</button>
-              <button type="button" class="service-chip" data-value="Otro">Otro</button>
+            <label for="inputTelefono">WhatsApp clienta (opcional)</label>
+            <input id="inputTelefono" type="tel" placeholder="Ej. 661 123 4567" maxlength="20" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Hora de la cita (AM / PM) *</label>
+          <div class="time-picker-row">
+            <select id="selectHour" aria-label="Hora"></select>
+            <span class="time-colon">:</span>
+            <select id="selectMinute" aria-label="Minutos"></select>
+            <div class="ampm-toggle" role="group" aria-label="AM o PM">
+              <button type="button" id="btnAM" class="ampm-btn active">AM</button>
+              <button type="button" id="btnPM" class="ampm-btn">PM</button>
             </div>
           </div>
+        </div>
 
+        <div class="form-group">
+          <label for="selectDuracion">Tiempo estimado de cita (opcional)</label>
+          <select id="selectDuracion">
+            <option value="">Sin especificar</option>
+            <option value="30">30 min</option>
+            <option value="60">1 hora</option>
+            <option value="90">1 h 30 min</option>
+            <option value="120">2 horas</option>
+            <option value="150">2 h 30 min</option>
+            <option value="180">3 horas</option>
+            <option value="210">3 h 30 min</option>
+            <option value="240">4 horas</option>
+            <option value="270">4 h 30 min</option>
+            <option value="300">5 horas</option>
+            <option value="330">5 h 30 min</option>
+            <option value="360">6 horas</option>
+          </select>
+          <div id="durationPreview" class="helper-text"></div>
+        </div>
+
+        <div id="conflictAlert" class="conflict-alert" role="alert"></div>
+
+        <div class="form-group">
+          <label for="inputTipo">Tipo de cita / servicio *</label>
+          <input id="inputTipo" type="text" placeholder="Ej. Manicure, Gelish, Pedicure..." required maxlength="90" />
+          <div class="service-chips" id="serviceChips">
+            <button type="button" class="chip" data-service="Manicure">Manicure</button>
+            <button type="button" class="chip" data-service="Pedicure">Pedicure</button>
+            <button type="button" class="chip" data-service="Gelish">Gelish</button>
+            <button type="button" class="chip" data-service="Uñas acrílicas">Uñas acrílicas</button>
+            <button type="button" class="chip" data-service="Retoque">Retoque</button>
+            <button type="button" class="chip" data-service="Retiro">Retiro</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
           <div class="form-group">
-            <label class="form-label" for="fieldEstado">Estado</label>
-            <select class="form-control" id="fieldEstado">
+            <label for="selectEstado">Estado</label>
+            <select id="selectEstado">
               <option value="pendiente">Pendiente</option>
-              <option value="completada">Completada</option>
+              <option value="terminada">Terminada</option>
             </select>
           </div>
-
           <div class="form-group">
-            <label class="form-label" for="fieldNotas">Notas o teléfono (opcional)</label>
-            <textarea
-              class="form-control"
-              id="fieldNotas"
-              placeholder="Ej. 664 123 4567 · Traer diseño de referencia"
-            ></textarea>
-          </div>
-
-          <div class="modal-footer">
-            <button type="button" class="btn-danger-ghost" id="btnDeleteInsideModal" style="display:none;">
-              Eliminar
-            </button>
-            <div class="modal-footer-right">
-              <button type="button" class="btn-secondary" id="btnCancelModal">Cancelar</button>
-              <button type="submit" class="btn-primary">Guardar en el pizarrón</button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: CONFIRMAR ELIMINACIÓN ==================== -->
-  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
-    <div class="modal-card small">
-      <div class="modal-accent"></div>
-      <div class="modal-body">
-        <h3 class="modal-title" id="deleteTitle" style="margin-bottom:8px;">¿Eliminar esta cita?</h3>
-        <p id="deleteMessage" style="margin:0 0 20px; color:var(--text-muted); font-size:13px; line-height:1.5;">
-          Esta acción quitará la cita del pizarrón de forma permanente.
-        </p>
-        <div class="modal-footer" style="margin-top:0; padding-top:14px;">
-          <div class="modal-footer-right">
-            <button type="button" class="btn-secondary" id="btnCancelDelete">Cancelar</button>
-            <button type="button" class="btn-danger" id="btnConfirmDelete">Sí, eliminar</button>
+            <label for="inputNotas">Notas (opcional)</label>
+            <input id="inputNotas" type="text" placeholder="Diseño, color, detalle..." maxlength="140" />
           </div>
         </div>
-      </div>
+
+        <div class="modal-footer">
+          <button id="btnDeleteAppt" class="btn btn-danger-ghost btn-sm" type="button" style="display:none;">
+            Eliminar
+          </button>
+          <div class="modal-footer-right">
+            <button id="btnCancelAppt" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+            <button id="btnSaveAppt" class="btn btn-primary btn-sm" type="submit">Guardar cita</button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Contenedor de Toasts -->
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- MODAL: COMPARTIR CONFIRMACIÓN -->
+  <div id="shareModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal modal-share">
+      <div class="modal-header">
+        <h2 id="shareTitle">Confirmación de cita</h2>
+        <button id="btnCloseShareModal" class="close-btn" type="button" aria-label="Cerrar">&times;</button>
+      </div>
 
-  <!-- ==================== FIREBASE + LÓGICA DE LA APP ==================== -->
+      <div class="share-preview-wrap">
+        <canvas id="confirmCanvas" width="1080" height="1350"></canvas>
+      </div>
+
+      <div class="form-group">
+        <label for="sharePhoneInput">WhatsApp de la clienta (opcional, 10 dígitos)</label>
+        <input id="sharePhoneInput" type="tel" placeholder="Ej. 661 123 4567 (si se deja vacío, eliges el chat)" maxlength="20" />
+      </div>
+
+      <div class="share-actions-grid">
+        <button id="btnShareImgNative" class="btn btn-wa span-2" type="button">
+          Compartir imagen (WhatsApp / apps)
+        </button>
+        <button id="btnSendWaText" class="btn btn-outline" type="button">
+          Enviar texto por WhatsApp
+        </button>
+        <button id="btnCopyImage" class="btn btn-outline" type="button">
+          Copiar imagen
+        </button>
+        <button id="btnCopyText" class="btn btn-ghost" type="button">
+          Copiar texto
+        </button>
+        <button id="btnDownloadPng" class="btn btn-ghost" type="button">
+          Descargar PNG
+        </button>
+        <button id="btnDownloadPdf" class="btn btn-primary span-2" type="button">
+          Descargar PDF de confirmación
+        </button>
+        <button id="btnSharePdfNative" class="btn btn-ghost span-2" type="button" style="display:none;">
+          Compartir PDF (WhatsApp / apps)
+        </button>
+      </div>
+
+      <p class="share-tip">
+        En celular, <strong>Compartir imagen</strong> adjunta la tarjeta directo a WhatsApp. En computadora, usa <strong>Copiar imagen</strong> y pégala con <strong>Ctrl + V</strong> en WhatsApp Web.
+      </p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button id="toastUndoBtn" class="toast-undo" type="button" style="display:none;">Deshacer</button>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, push, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      set,
+      update,
+      remove,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
+    // ========= CONSTANTES DE MARCA =========
+    const SALON_NAME = "MAGY’S";
+    const SALON_SUB = "SALÓN DE BELLEZA";
+    const SALON_CITY = "Playas de Rosarito, B.C.";
+    const SALON_PHONE_RAW = "6611367144";
+    const SALON_PHONE_DISPLAY = "661 136 7144";
+
+    const LOGO_MAIN_PATH =
+      "M 122 14 C 94 18, 62 40, 38 66 C 24 61, 14 60, 12 65 C 11 70, 26 73, 35 72 " +
+      "C 33 78, 30 85, 30 92 C 30 97, 36 99, 41 96 C 44 94, 42 90, 39 92 " +
+      "C 36 94, 38 99, 42 102 C 38 104, 34 107, 36 110 C 39 113, 47 109, 53 107 " +
+      "C 46 111, 41 114, 42 120 C 44 128, 62 130, 78 117 C 96 102, 106 82, 99 71 " +
+      "C 92 61, 79 70, 80 86 C 81 101, 93 111, 88 122 C 82 133, 56 135, 49 148 " +
+      "C 44 158, 52 174, 58 184";
+    const LOGO_LIP_PATH = "M 38 106 C 43 105, 48 105, 52 107";
+
+    document.getElementById("svgLogoMain").setAttribute("d", LOGO_MAIN_PATH);
+    document.getElementById("svgLogoLip").setAttribute("d", LOGO_LIP_PATH);
+
+    // ========= FIREBASE =========
     const firebaseConfig = {
       apiKey: "AIzaSyDgrV9o92QzH8okeffwR_WL4I2jU82NOHw",
       authDomain: "magys-salon-citas.firebaseapp.com",
@@ -1720,67 +1391,143 @@
       measurementId: "G-QHZ0G5CR0Q"
     };
 
+    const BACKUP_KEY = "magys_citas_backup";
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const citasRef = ref(db, "magys_citas");
     const connectedRef = ref(db, ".info/connected");
 
-    const BACKUP_KEY = "magys_citas_backup";
+    // ========= ESTADO =========
+    const todayStr = todayISO();
+    let citas = loadBackup();
+    let selectedDate = todayStr;
+    let calYear = Number(todayStr.slice(0, 4));
+    let calMonth = Number(todayStr.slice(5, 7)) - 1;
+    let sortDesc = false; // false = más próxima arriba; true = más tarde arriba
+    let editingId = null;
+    let deleteArmed = false;
+    let selectedPeriod = "AM";
+    let sharingCita = null;
+    let toastTimer = null;
+    let undoCallback = null;
 
-    const MONTHS_ES = [
-      "enero", "febrero", "marzo", "abril", "mayo", "junio",
-      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
-    ];
-    const MONTHS_SHORT_ES = [
-      "ene", "feb", "mar", "abr", "may", "jun",
-      "jul", "ago", "sep", "oct", "nov", "dic"
-    ];
-    const WEEKDAYS_ES = [
-      "domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"
-    ];
-
-    /* -------------------- UTILIDADES -------------------- */
-    function toISO(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, "0");
-      const d = String(date.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    // ========= HELPERS FECHA Y HORA =========
+    function pad2(n) {
+      return String(n).padStart(2, "0");
     }
 
-    function parseISO(iso) {
-      const [y, m, d] = (iso || "").split("-").map(Number);
-      if (!y || !m || !d) return new Date();
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function parseISODate(iso) {
+      const [y, m, d] = (iso || todayStr).split("-").map(Number);
       return new Date(y, m - 1, d);
     }
 
-    function addDaysISO(iso, delta) {
-      const dt = parseISO(iso);
-      dt.setDate(dt.getDate() + delta);
-      return toISO(dt);
+    function toISODate(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
     }
 
-    function formatLongDate(iso) {
-      const dt = parseISO(iso);
-      return `${WEEKDAYS_ES[dt.getDay()]}, ${dt.getDate()} de ${MONTHS_ES[dt.getMonth()]} de ${dt.getFullYear()}`;
+    function addDays(iso, delta) {
+      const d = parseISODate(iso);
+      d.setDate(d.getDate() + delta);
+      return toISODate(d);
     }
 
-    function formatShortDate(iso) {
-      const dt = parseISO(iso);
-      return `${dt.getDate()} ${MONTHS_SHORT_ES[dt.getMonth()]}`;
+    function formatDateLongEs(iso) {
+      const d = parseISODate(iso);
+      const txt = d.toLocaleDateString("es-MX", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      return txt.charAt(0).toUpperCase() + txt.slice(1);
     }
 
-    function formatTime12h(timeStr) {
-      if (!timeStr) return "—";
-      const [hh, mm] = timeStr.split(":").map(Number);
-      if (Number.isNaN(hh) || Number.isNaN(mm)) return "—";
-      const period = hh >= 12 ? "pm" : "am";
-      const h12 = hh % 12 === 0 ? 12 : hh % 12;
-      return `${h12}:${String(mm).padStart(2, "0")} ${period}`;
+    function formatDateTitleBoard(iso) {
+      const d = parseISODate(iso);
+      const txt = d.toLocaleDateString("es-MX", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      });
+      return txt.charAt(0).toUpperCase() + txt.slice(1);
     }
 
-    function escapeHTML(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
+    function parseTimeToMinutes(horaStr) {
+      if (!horaStr) return null;
+      const clean = String(horaStr).trim().toUpperCase();
+      // Soporta 24h ("14:30") o 12h ("2:30 PM")
+      const m12 = clean.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+      if (m12) {
+        let h = Number(m12[1]);
+        const min = Number(m12[2]);
+        const p = m12[3];
+        if (p === "AM" && h === 12) h = 0;
+        if (p === "PM" && h !== 12) h += 12;
+        if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+        return h * 60 + min;
+      }
+      const m24 = clean.match(/^(\d{1,2}):(\d{2})$/);
+      if (m24) {
+        const h = Number(m24[1]);
+        const min = Number(m24[2]);
+        if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+        return h * 60 + min;
+      }
+      return null;
+    }
+
+    function minutesTo24(total) {
+      const norm = ((total % 1440) + 1440) % 1440;
+      const h = Math.floor(norm / 60);
+      const m = norm % 60;
+      return `${pad2(h)}:${pad2(m)}`;
+    }
+
+    function minutesTo12(total) {
+      const norm = ((total % 1440) + 1440) % 1440;
+      const h24 = Math.floor(norm / 60);
+      const m = norm % 60;
+      const period = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${pad2(m)} ${period}`;
+    }
+
+    function formatTime12(horaStr) {
+      const mins = parseTimeToMinutes(horaStr);
+      return mins === null ? "Sin hora" : minutesTo12(mins);
+    }
+
+    function formatDuration(mins) {
+      const n = Number(mins) || 0;
+      if (n <= 0) return "";
+      const h = Math.floor(n / 60);
+      const m = n % 60;
+      if (h === 0) return `${m} min`;
+      if (m === 0) return h === 1 ? "1 hora" : `${h} horas`;
+      return `${h} h ${m} min`;
+    }
+
+    function formatDurationShort(mins) {
+      const n = Number(mins) || 0;
+      if (n <= 0) return "";
+      const h = Math.floor(n / 60);
+      const m = n % 60;
+      if (h === 0) return `${m} min`;
+      if (m === 0) return `${h} h`;
+      return `${h} h ${m} min`;
+    }
+
+    function isTerminada(c) {
+      return c && (c.estado === "terminada" || c.estado === "completada");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1788,12 +1535,57 @@
         .replace(/'/g, "&#39;");
     }
 
+    function normalizeWhatsAppPhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.length === 10) return "52" + digits;
+      return digits;
+    }
+
+    function slugFile(str) {
+      return String(str || "cita")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 32) || "cita";
+    }
+
+    // ========= DETECCIÓN DE EMPALMES =========
+    function appointmentsOverlap(a, b) {
+      const aStart = parseTimeToMinutes(a.hora);
+      const bStart = parseTimeToMinutes(b.hora);
+      if (aStart === null || bStart === null) return false;
+      const aDur = Number(a.duracion) || 0;
+      const bDur = Number(b.duracion) || 0;
+
+      if (aDur > 0 && bDur > 0) {
+        return aStart < bStart + bDur && bStart < aStart + aDur;
+      }
+      if (aDur > 0 && bDur === 0) {
+        return bStart >= aStart && bStart < aStart + aDur;
+      }
+      if (aDur === 0 && bDur > 0) {
+        return aStart >= bStart && aStart < bStart + bDur;
+      }
+      return aStart === bStart;
+    }
+
+    function getConflictsFor(candidate, excludeId = null) {
+      if (!candidate.fecha || parseTimeToMinutes(candidate.hora) === null) return [];
+      return citas.filter((other) => {
+        if (other.id === excludeId) return false;
+        if (other.fecha !== candidate.fecha) return false;
+        if (isTerminada(other)) return false;
+        return appointmentsOverlap(candidate, other);
+      }).sort((x, y) => (parseTimeToMinutes(x.hora) ?? 9999) - (parseTimeToMinutes(y.hora) ?? 9999));
+    }
+
+    // ========= RESPALDO LOCAL =========
     function loadBackup() {
       try {
-        const raw = localStorage.getItem(BACKUP_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
+        return JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
+      } catch {
         return [];
       }
     }
@@ -1801,360 +1593,402 @@
     function saveBackup(list) {
       try {
         localStorage.setItem(BACKUP_KEY, JSON.stringify(list));
-      } catch (_) {}
-    }
-
-    function sortCitas(list) {
-      return [...list].sort((a, b) => {
-        const fechaA = a.fecha || "";
-        const fechaB = b.fecha || "";
-        if (fechaA !== fechaB) return fechaA.localeCompare(fechaB);
-        const hasHoraA = Boolean(a.hora);
-        const hasHoraB = Boolean(b.hora);
-        if (hasHoraA && hasHoraB) return a.hora.localeCompare(b.hora);
-        if (hasHoraA && !hasHoraB) return -1;
-        if (!hasHoraA && hasHoraB) return 1;
-        return (a.nombre || "").localeCompare(b.nombre || "", "es");
-      });
-    }
-
-    /* -------------------- ESTADO GLOBAL -------------------- */
-    const today = new Date();
-    const todayISO = toISO(today);
-
-    const state = {
-      citas: loadBackup(),
-      selectedDate: todayISO,
-      calYear: today.getFullYear(),
-      calMonth: today.getMonth(),
-      viewMode: "day", // "day" | "all"
-      searchQuery: "",
-      isConnected: false,
-      hasPermissionError: false,
-      wasDisconnected: false,
-      pendingDeleteId: null
-    };
-
-    /* -------------------- REFERENCIAS DOM -------------------- */
-    const syncDot = document.getElementById("syncDot");
-    const syncText = document.getElementById("syncText");
-    const alertBanner = document.getElementById("alertBanner");
-    const alertBannerText = document.getElementById("alertBannerText");
-    const boardDateTitle = document.getElementById("boardDateTitle");
-    const boardCountBadge = document.getElementById("boardCountBadge");
-    const boardRows = document.getElementById("boardRows");
-    const tabDay = document.getElementById("tabDay");
-    const tabAll = document.getElementById("tabAll");
-    const searchInput = document.getElementById("searchInput");
-    const btnClearSearch = document.getElementById("btnClearSearch");
-
-    const calendarMonthTitle = document.getElementById("calendarMonthTitle");
-    const calendarGrid = document.getElementById("calendarGrid");
-    const statMonthTotal = document.getElementById("statMonthTotal");
-    const statMonthPending = document.getElementById("statMonthPending");
-    const statMonthDone = document.getElementById("statMonthDone");
-    const statDaySelected = document.getElementById("statDaySelected");
-
-    const appointmentModal = document.getElementById("appointmentModal");
-    const appointmentForm = document.getElementById("appointmentForm");
-    const modalTitle = document.getElementById("modalTitle");
-    const fieldId = document.getElementById("fieldId");
-    const fieldNombre = document.getElementById("fieldNombre");
-    const fieldFecha = document.getElementById("fieldFecha");
-    const fieldHora = document.getElementById("fieldHora");
-    const fieldTipo = document.getElementById("fieldTipo");
-    const fieldEstado = document.getElementById("fieldEstado");
-    const fieldNotas = document.getElementById("fieldNotas");
-    const btnDeleteInsideModal = document.getElementById("btnDeleteInsideModal");
-
-    const deleteModal = document.getElementById("deleteModal");
-    const deleteMessage = document.getElementById("deleteMessage");
-    const toastContainer = document.getElementById("toastContainer");
-
-    /* -------------------- TOAST Y ALERTAS -------------------- */
-    function showToast(message, type = "default") {
-      const el = document.createElement("div");
-      el.className = `toast ${type}`;
-      el.textContent = message;
-      toastContainer.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 2800);
-    }
-
-    function showBanner(msg) {
-      alertBannerText.textContent = msg;
-      alertBanner.classList.add("visible");
-    }
-
-    function hideBanner() {
-      alertBanner.classList.remove("visible");
-    }
-
-    function updateSyncUI() {
-      if (state.isConnected && !state.hasPermissionError) {
-        syncDot.className = "sync-dot online";
-        syncText.textContent = "En la nube · Sincronizado";
-      } else {
-        syncDot.className = "sync-dot offline";
-        syncText.textContent = "Sin conexión · Respaldo local";
+      } catch {
+        // Ignorar si almacenamiento lleno
       }
     }
 
-    /* -------------------- RENDERIZADO DEL PIZARRÓN -------------------- */
-    function buildAppointmentRowHTML(cita, showDate) {
-      const isDone = cita.estado === "completada";
-      return `
-        <div class="board-row filled ${isDone ? "completed" : ""}">
-          <div class="row-time-col">
-            ${showDate ? `<span class="row-date-sub">${escapeHTML(formatShortDate(cita.fecha))}</span>` : ""}
-            <span class="row-time-main">${escapeHTML(formatTime12h(cita.hora))}</span>
-          </div>
-          <div class="row-content-col">
-            <div class="row-main-info">
-              <button
-                type="button"
-                class="status-toggle ${isDone ? "is-done" : ""}"
-                data-action="toggle"
-                data-id="${escapeHTML(cita.id)}"
-                aria-label="${isDone ? "Marcar como pendiente" : "Marcar como completada"}"
-                title="${isDone ? "Marcar como pendiente" : "Marcar como completada"}"
-              >
-                ${
-                  isDone
-                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
-                    : ""
-                }
-              </button>
-              <div class="client-block">
-                <div class="client-top-line">
-                  <span class="client-name">${escapeHTML(cita.nombre)}</span>
-                  <span class="service-badge">${escapeHTML(cita.tipo)}</span>
-                </div>
-                ${cita.notas ? `<p class="client-note">${escapeHTML(cita.notas)}</p>` : ""}
-              </div>
-            </div>
-            <div class="row-actions">
-              <button
-                type="button"
-                class="action-icon-btn"
-                data-action="edit"
-                data-id="${escapeHTML(cita.id)}"
-                aria-label="Editar cita"
-                title="Editar"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20h9" />
-                  <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                class="action-icon-btn delete"
-                data-action="delete"
-                data-id="${escapeHTML(cita.id)}"
-                aria-label="Eliminar cita"
-                title="Eliminar"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="3 6 5 6 21 6" />
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                  <path d="M10 11v6M14 11v6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
+    // ========= TOAST =========
+    function showToast(msg, onUndo = null, duration = 3600) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toastMsg");
+      const undoBtn = document.getElementById("toastUndoBtn");
+
+      msgEl.textContent = msg;
+      undoCallback = onUndo;
+      undoBtn.style.display = onUndo ? "inline-flex" : "none";
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+        undoCallback = null;
+      }, duration);
     }
 
-    function buildEmptyRowHTML(dateForRow) {
+    document.getElementById("toastUndoBtn").addEventListener("click", async () => {
+      if (undoCallback) {
+        const fn = undoCallback;
+        undoCallback = null;
+        document.getElementById("toast").classList.remove("show");
+        await fn();
+      }
+    });
+
+    // ========= INICIALIZAR SELECTORES AM/PM =========
+    const selectHour = document.getElementById("selectHour");
+    const selectMinute = document.getElementById("selectMinute");
+    const btnAM = document.getElementById("btnAM");
+    const btnPM = document.getElementById("btnPM");
+
+    [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].forEach((h) => {
+      const opt = document.createElement("option");
+      opt.value = String(h);
+      opt.textContent = String(h);
+      selectHour.appendChild(opt);
+    });
+
+    for (let m = 0; m < 60; m += 5) {
+      const opt = document.createElement("option");
+      opt.value = pad2(m);
+      opt.textContent = pad2(m);
+      selectMinute.appendChild(opt);
+    }
+
+    function setPeriod(p) {
+      selectedPeriod = p === "PM" ? "PM" : "AM";
+      btnAM.classList.toggle("active", selectedPeriod === "AM");
+      btnPM.classList.toggle("active", selectedPeriod === "PM");
+      updateModalTimePreview();
+    }
+
+    function setTimePickerFrom24(horaStr) {
+      let mins = parseTimeToMinutes(horaStr);
+      if (mins === null) {
+        // Siguiente media hora redondeada como predeterminado cómodo
+        const now = new Date();
+        mins = now.getHours() * 60 + Math.ceil(now.getMinutes() / 30) * 30;
+        if (mins >= 1440) mins = 600;
+      }
+      const h24 = Math.floor(mins / 60);
+      const m = mins % 60;
+      const period = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+
+      selectHour.value = String(h12);
+
+      // Si una cita previa tiene minutos no múltiplos de 5, agregar opción temporal
+      const mStr = pad2(m);
+      if (![...selectMinute.options].some((o) => o.value === mStr)) {
+        const extra = document.createElement("option");
+        extra.value = mStr;
+        extra.textContent = mStr;
+        selectMinute.appendChild(extra);
+      }
+      selectMinute.value = mStr;
+      setPeriod(period);
+    }
+
+    function getTime24FromPicker() {
+      let h = Number(selectHour.value);
+      const m = Number(selectMinute.value);
+      if (selectedPeriod === "AM" && h === 12) h = 0;
+      if (selectedPeriod === "PM" && h !== 12) h += 12;
+      return `${pad2(h)}:${pad2(m)}`;
+    }
+
+    btnAM.addEventListener("click", () => setPeriod("AM"));
+    btnPM.addEventListener("click", () => setPeriod("PM"));
+
+    // ========= FIREBASE SYNC =========
+    const syncDot = document.getElementById("syncDot");
+    const syncText = document.getElementById("syncText");
+
+    onValue(connectedRef, (snap) => {
+      const online = snap.val() === true;
+      syncDot.className = "sync-dot " + (online ? "online" : "offline");
+      syncText.textContent = online ? "En la nube" : "Sin conexión";
+    });
+
+    onValue(
+      citasRef,
+      (snapshot) => {
+        const val = snapshot.val() || {};
+        citas = Object.entries(val).map(([id, data]) => ({
+          id,
+          nombre: data.nombre || "",
+          fecha: data.fecha || todayStr,
+          hora: data.hora || "",
+          duracion: Number(data.duracion) || 0,
+          tipo: data.tipo || "",
+          telefono: data.telefono || "",
+          estado: isTerminada(data) ? "terminada" : "pendiente",
+          notas: data.notas || "",
+          updatedAt: data.updatedAt || ""
+        }));
+        saveBackup(citas);
+        renderAll();
+      },
+      (err) => {
+        console.error("Error leyendo Firebase:", err);
+        syncDot.className = "sync-dot offline";
+        syncText.textContent = "Respaldo local";
+        citas = loadBackup();
+        renderAll();
+        showToast("Sin acceso a la nube; mostrando respaldo local.");
+      }
+    );
+
+    // ========= RENDER DEL PIZARRÓN =========
+    function sortDayCitas(list) {
+      const pending = list.filter((c) => !isTerminada(c));
+      const done = list.filter((c) => isTerminada(c));
+
+      const cmp = (a, b) => {
+        const am = parseTimeToMinutes(a.hora);
+        const bm = parseTimeToMinutes(b.hora);
+        if (am === null && bm === null) return a.nombre.localeCompare(b.nombre, "es");
+        if (am === null) return 1;
+        if (bm === null) return -1;
+        return sortDesc ? bm - am : am - bm;
+      };
+
+      pending.sort(cmp);
+      done.sort(cmp);
+      return { pending, done };
+    }
+
+    function buildRowHTML(c, hasConflict) {
+      const done = isTerminada(c);
+      const startMins = parseTimeToMinutes(c.hora);
+      const timeMain = startMins === null ? "Sin hora" : minutesTo12(startMins);
+      const dur = Number(c.duracion) || 0;
+      const endTxt = startMins !== null && dur > 0 ? `hasta ${minutesTo12(startMins + dur)}` : "";
+
+      const badges = [];
+      if (dur > 0) {
+        badges.push(`<span class="badge badge-duration">⏱ ${escapeHtml(formatDurationShort(dur))}</span>`);
+      }
+      if (hasConflict && !done) {
+        badges.push(`<span class="badge badge-conflict">⚠ Posible empalme</span>`);
+      }
+      if (done) {
+        badges.push(`<span class="badge badge-done">Terminada</span>`);
+      }
+
       return `
-        <div
-          class="board-row empty"
-          role="button"
-          tabindex="0"
-          data-action="new-empty"
-          data-date="${escapeHTML(dateForRow)}"
-          aria-label="Agendar cita en este renglón"
-        >
-          <div class="row-time-col"></div>
-          <div class="row-content-col">
-            <span class="empty-row-hint">+ Escribir cita aquí...</span>
+        <div class="board-row ${done ? "is-done" : ""} ${hasConflict && !done ? "has-conflict" : ""}" data-id="${escapeHtml(c.id)}">
+          <div class="row-time">
+            <span class="row-time-main">${escapeHtml(timeMain)}</span>
+            ${endTxt ? `<span class="row-time-end">${escapeHtml(endTxt)}</span>` : ""}
+          </div>
+
+          <div class="row-info" data-action="edit" data-id="${escapeHtml(c.id)}" title="Toca para editar cita">
+            <div class="row-top-line">
+              <span class="row-client">${escapeHtml(c.nombre)}</span>
+              <span class="row-service">· ${escapeHtml(c.tipo)}</span>
+            </div>
+            ${badges.length ? `<div class="row-meta">${badges.join("")}</div>` : ""}
+            ${c.notas ? `<div class="row-notes">${escapeHtml(c.notas)}</div>` : ""}
+          </div>
+
+          <div class="row-actions">
+            <button
+              type="button"
+              class="quick-done-btn ${done ? "checked" : ""}"
+              data-action="toggle-done"
+              data-id="${escapeHtml(c.id)}"
+              title="${done ? "Marcar como pendiente" : "Marcar como terminada"}"
+            >
+              <span class="quick-check">${done ? "✓" : ""}</span>
+              <span>${done ? "Terminada" : "Marcar terminada"}</span>
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="share"
+              data-id="${escapeHtml(c.id)}"
+              title="Compartir confirmación (WhatsApp / Imagen / PDF)"
+              aria-label="Compartir confirmación"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="edit"
+              data-id="${escapeHtml(c.id)}"
+              title="Editar cita"
+              aria-label="Editar cita"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </button>
           </div>
         </div>
       `;
     }
 
     function renderBoard() {
-      const q = state.searchQuery.trim().toLowerCase();
-      const matches = (c) => {
-        if (!q) return true;
-        return (
-          (c.nombre || "").toLowerCase().includes(q) ||
-          (c.tipo || "").toLowerCase().includes(q) ||
-          (c.notas || "").toLowerCase().includes(q)
-        );
-      };
+      const eyebrow = document.getElementById("dateEyebrow");
+      const title = document.getElementById("dateTitle");
+      const statsEl = document.getElementById("dayStats");
+      const linesEl = document.getElementById("boardLines");
 
-      tabDay.classList.toggle("active", state.viewMode === "day");
-      tabDay.setAttribute("aria-selected", state.viewMode === "day" ? "true" : "false");
-      tabAll.classList.toggle("active", state.viewMode === "all");
-      tabAll.setAttribute("aria-selected", state.viewMode === "all" ? "true" : "false");
+      if (selectedDate === todayStr) eyebrow.textContent = "Hoy · Pizarrón de citas";
+      else if (selectedDate === addDays(todayStr, 1)) eyebrow.textContent = "Mañana · Pizarrón de citas";
+      else if (selectedDate === addDays(todayStr, -1)) eyebrow.textContent = "Ayer · Pizarrón de citas";
+      else eyebrow.textContent = "Pizarrón del día";
 
-      if (state.viewMode === "day") {
-        boardDateTitle.textContent = formatLongDate(state.selectedDate);
-        const dayCitas = sortCitas(
-          state.citas.filter((c) => c.fecha === state.selectedDate && matches(c))
-        );
-        boardCountBadge.textContent = dayCitas.length === 1 ? "1 cita" : `${dayCitas.length} citas`;
+      title.textContent = formatDateTitleBoard(selectedDate);
 
-        let html = dayCitas.map((c) => buildAppointmentRowHTML(c, false)).join("");
-        const freeRows = Math.max(2, 10 - dayCitas.length);
-        for (let i = 0; i < freeRows; i++) {
-          html += buildEmptyRowHTML(state.selectedDate);
-        }
-        boardRows.innerHTML = html;
-      } else {
-        boardDateTitle.textContent = "Próximas citas (todas)";
-        const allCitas = sortCitas(state.citas.filter(matches));
-        boardCountBadge.textContent = allCitas.length === 1 ? "1 cita" : `${allCitas.length} citas`;
+      const dayCitas = citas.filter((c) => c.fecha === selectedDate);
+      const { pending, done } = sortDayCitas(dayCitas);
 
-        let html = "";
-        if (allCitas.length === 0) {
-          html += `<div class="empty-search-msg">No hay citas registradas${q ? " para esta búsqueda" : ""}.</div>`;
-        } else {
-          let lastFecha = "";
-          for (const c of allCitas) {
-            if (c.fecha !== lastFecha) {
-              lastFecha = c.fecha;
-              html += `
-                <div class="group-date-bar">
-                  <span class="group-date-dot"></span>
-                  <span>${escapeHTML(formatLongDate(c.fecha))}</span>
-                </div>
-              `;
-            }
-            html += buildAppointmentRowHTML(c, true);
+      const conflictIds = new Set();
+      for (let i = 0; i < pending.length; i++) {
+        for (let j = i + 1; j < pending.length; j++) {
+          if (appointmentsOverlap(pending[i], pending[j])) {
+            conflictIds.add(pending[i].id);
+            conflictIds.add(pending[j].id);
           }
         }
-        const freeRows = Math.max(2, 10 - allCitas.length);
-        for (let i = 0; i < freeRows; i++) {
-          html += buildEmptyRowHTML(state.selectedDate);
-        }
-        boardRows.innerHTML = html;
       }
+
+      const statsParts = [];
+      if (dayCitas.length === 0) {
+        statsParts.push(`<span>Sin citas agendadas para este día</span>`);
+      } else {
+        statsParts.push(`<span class="stat-pill"><span class="stat-dot"></span> ${pending.length} pendiente${pending.length === 1 ? "" : "s"}</span>`);
+        statsParts.push(`<span class="stat-pill"><span class="stat-dot done"></span> ${done.length} terminada${done.length === 1 ? "" : "s"}</span>`);
+        if (conflictIds.size > 0) {
+          statsParts.push(`<span class="stat-pill" style="color:var(--warn-ink)"><span class="stat-dot warn"></span> ${conflictIds.size} con posible empalme</span>`);
+        }
+      }
+      statsEl.innerHTML = statsParts.join("");
+
+      let html = "";
+      pending.forEach((c) => {
+        html += buildRowHTML(c, conflictIds.has(c.id));
+      });
+
+      if (done.length > 0) {
+        html += `<div class="section-divider">Terminadas (${done.length})</div>`;
+        done.forEach((c) => {
+          html += buildRowHTML(c, false);
+        });
+      }
+
+      // Renglones en blanco interactivos estilo pizarrón
+      const totalRows = pending.length + done.length;
+      const blankCount = Math.max(2, 6 - totalRows);
+      for (let i = 0; i < blankCount; i++) {
+        const hint =
+          i === 0 && totalRows === 0
+            ? "Toca este renglón para agendar la primera cita..."
+            : i === 0
+              ? "Toca para anotar otra cita en este día..."
+              : "";
+        html += `
+          <div class="board-row empty-line" data-action="new-empty" role="button" tabindex="0">
+            <div class="row-time"></div>
+            <div class="empty-hint">${hint}</div>
+          </div>
+        `;
+      }
+
+      linesEl.innerHTML = html;
     }
 
-    /* -------------------- RENDERIZADO DEL CALENDARIO -------------------- */
+    // ========= RENDER DEL CALENDARIO =========
     function renderCalendar() {
-      const year = state.calYear;
-      const month = state.calMonth;
-      calendarMonthTitle.textContent = `${MONTHS_ES[month]} ${year}`;
+      const monthTitle = document.getElementById("calMonthTitle");
+      const calGrid = document.getElementById("calGrid");
+      const monthSummary = document.getElementById("monthSummary");
 
-      const firstDay = new Date(year, month, 1);
-      const lastDay = new Date(year, month + 1, 0);
-      // Lunes = 0 ... Domingo = 6
-      const startWeekday = (firstDay.getDay() + 6) % 7;
-      const daysInMonth = lastDay.getDate();
-      const prevMonthDays = new Date(year, month, 0).getDate();
+      const first = new Date(calYear, calMonth, 1);
+      const label = first.toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+      monthTitle.textContent = label.charAt(0).toUpperCase() + label.slice(1);
 
-      // Agrupar estadísticas
-      const statsByDate = {};
-      const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}-`;
+      const startDay = first.getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
+
+      // Indexar citas por día
+      const byDay = {};
+      citas.forEach((c) => {
+        if (!byDay[c.fecha]) byDay[c.fecha] = [];
+        byDay[c.fecha].push(c);
+      });
+
+      const prefix = `${calYear}-${pad2(calMonth + 1)}-`;
       let monthTotal = 0;
       let monthPending = 0;
       let monthDone = 0;
-      let selectedDayCount = 0;
-
-      for (const c of state.citas) {
-        if (!c.fecha) continue;
-        if (!statsByDate[c.fecha]) {
-          statsByDate[c.fecha] = { total: 0, done: 0 };
+      citas.forEach((c) => {
+        if ((c.fecha || "").startsWith(prefix)) {
+          monthTotal++;
+          if (isTerminada(c)) monthDone++;
+          else monthPending++;
         }
-        statsByDate[c.fecha].total += 1;
-        if (c.estado === "completada") statsByDate[c.fecha].done += 1;
+      });
 
-        if (c.fecha.startsWith(monthPrefix)) {
-          monthTotal += 1;
-          if (c.estado === "completada") monthDone += 1;
-          else monthPending += 1;
+      let html = "";
+      const cells = Math.ceil((startDay + daysInMonth) / 7) * 7;
+
+      for (let i = 0; i < cells; i++) {
+        let dObj;
+        let isOther = false;
+        if (i < startDay) {
+          dObj = new Date(calYear, calMonth - 1, prevMonthDays - startDay + i + 1);
+          isOther = true;
+        } else if (i >= startDay + daysInMonth) {
+          dObj = new Date(calYear, calMonth + 1, i - (startDay + daysInMonth) + 1);
+          isOther = true;
+        } else {
+          dObj = new Date(calYear, calMonth, i - startDay + 1);
         }
-        if (c.fecha === state.selectedDate) selectedDayCount += 1;
-      }
 
-      statMonthTotal.textContent = monthTotal;
-      statMonthPending.textContent = monthPending;
-      statMonthDone.textContent = monthDone;
-      statDaySelected.textContent = selectedDayCount;
+        const iso = toISODate(dObj);
+        const list = byDay[iso] || [];
+        const pendList = list.filter((x) => !isTerminada(x));
 
-      const cells = [];
-
-      for (let i = startWeekday - 1; i >= 0; i--) {
-        const dayNum = prevMonthDays - i;
-        cells.push({
-          dayNum,
-          iso: toISO(new Date(year, month - 1, dayNum)),
-          outside: true
-        });
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        cells.push({
-          dayNum: d,
-          iso: toISO(new Date(year, month, d)),
-          outside: false
-        });
-      }
-
-      const rem = cells.length % 7;
-      if (rem !== 0) {
-        for (let d = 1; d <= 7 - rem; d++) {
-          cells.push({
-            dayNum: d,
-            iso: toISO(new Date(year, month + 1, d)),
-            outside: true
-          });
-        }
-      }
-
-      calendarGrid.innerHTML = cells
-        .map((cell) => {
-          const isSelected = cell.iso === state.selectedDate;
-          const isToday = cell.iso === todayISO;
-          const info = statsByDate[cell.iso];
-          const allDone = info && info.total > 0 && info.done === info.total;
-
-          const classes = ["cal-day"];
-          if (cell.outside) classes.push("outside");
-          if (isToday) classes.push("today");
-          if (isSelected) classes.push("selected");
-
-          let markers = "";
-          if (info && info.total === 1) {
-            markers = `<span class="cal-dot ${allDone ? "all-done" : ""}"></span>`;
-          } else if (info && info.total >= 2) {
-            markers = `
-              <span class="cal-dot ${allDone ? "all-done" : ""}"></span>
-              <span class="cal-count-pill ${allDone ? "all-done" : ""}">${info.total}</span>
-            `;
+        let hasDayConflict = false;
+        for (let a = 0; a < pendList.length && !hasDayConflict; a++) {
+          for (let b = a + 1; b < pendList.length; b++) {
+            if (appointmentsOverlap(pendList[a], pendList[b])) {
+              hasDayConflict = true;
+              break;
+            }
           }
+        }
 
-          return `
-            <button
-              type="button"
-              class="${classes.join(" ")}"
-              data-date="${cell.iso}"
-              aria-label="${escapeHTML(formatLongDate(cell.iso))}${info ? `, ${info.total} citas` : ""}"
-            >
-              <span>${cell.dayNum}</span>
-              <div class="cal-day-markers">${markers}</div>
-            </button>
-          `;
-        })
-        .join("");
+        const dotsHtml = list
+          .slice(0, 3)
+          .map((item) => {
+            if (hasDayConflict && !isTerminada(item)) return `<span class="cal-dot warn"></span>`;
+            return `<span class="cal-dot ${isTerminada(item) ? "done" : ""}"></span>`;
+          })
+          .join("");
+
+        html += `
+          <button
+            type="button"
+            class="cal-day ${isOther ? "other-month" : ""} ${iso === todayStr ? "today" : ""} ${iso === selectedDate ? "selected" : ""}"
+            data-date="${iso}"
+            title="${list.length ? `${list.length} cita${list.length === 1 ? "" : "s"}` : "Sin citas"}"
+          >
+            <span>${dObj.getDate()}</span>
+            <span class="cal-dots">${dotsHtml}</span>
+          </button>
+        `;
+      }
+
+      calGrid.innerHTML = html;
+      monthSummary.textContent =
+        monthTotal === 0
+          ? "Sin citas este mes"
+          : `Mes: ${monthTotal} cita${monthTotal === 1 ? "" : "s"} (${monthPending} pendientes · ${monthDone} terminadas)`;
     }
 
     function renderAll() {
@@ -2162,377 +1996,720 @@
       renderCalendar();
     }
 
-    /* -------------------- MODALES -------------------- */
-    function syncServiceChips(val) {
-      const normalized = (val || "").trim().toLowerCase();
-      document.querySelectorAll(".service-chip").forEach((chip) => {
-        chip.classList.toggle("active", chip.dataset.value.toLowerCase() === normalized);
-      });
-    }
-
-    function openNewModal(defaultDate) {
-      modalTitle.textContent = "Agendar Cita";
-      fieldId.value = "";
-      fieldNombre.value = "";
-      fieldFecha.value = defaultDate || state.selectedDate;
-      fieldHora.value = "";
-      fieldTipo.value = "";
-      fieldEstado.value = "pendiente";
-      fieldNotas.value = "";
-      syncServiceChips("");
-      btnDeleteInsideModal.style.display = "none";
-      appointmentModal.classList.add("open");
-      setTimeout(() => fieldNombre.focus(), 60);
-    }
-
-    function openEditModal(cita) {
-      modalTitle.textContent = "Editar Cita";
-      fieldId.value = cita.id;
-      fieldNombre.value = cita.nombre || "";
-      fieldFecha.value = cita.fecha || state.selectedDate;
-      fieldHora.value = cita.hora || "";
-      fieldTipo.value = cita.tipo || "";
-      fieldEstado.value = cita.estado || "pendiente";
-      fieldNotas.value = cita.notas || "";
-      syncServiceChips(cita.tipo || "");
-      btnDeleteInsideModal.style.display = "inline-flex";
-      appointmentModal.classList.add("open");
-      setTimeout(() => fieldNombre.focus(), 60);
-    }
-
-    function closeAppointmentModal() {
-      appointmentModal.classList.remove("open");
-    }
-
-    function openDeleteModal(cita) {
-      state.pendingDeleteId = cita.id;
-      deleteMessage.textContent = `¿Deseas eliminar la cita de "${cita.nombre}" (${cita.tipo}) del ${formatShortDate(cita.fecha)}?`;
-      deleteModal.classList.add("open");
-    }
-
-    function closeDeleteModal() {
-      state.pendingDeleteId = null;
-      deleteModal.classList.remove("open");
-    }
-
-    /* -------------------- OPERACIONES CRUD (FIREBASE + BACKUP) -------------------- */
-    async function saveAppointment(payload, existingId) {
-      const record = {
-        nombre: payload.nombre.trim(),
-        fecha: payload.fecha,
-        hora: payload.hora || "",
-        tipo: payload.tipo.trim(),
-        estado: payload.estado === "completada" ? "completada" : "pendiente",
-        notas: (payload.notas || "").trim(),
-        updatedAt: new Date().toISOString()
-      };
-
-      // Cambiar pizarrón a la fecha de la cita guardada
-      state.selectedDate = record.fecha;
-      const dt = parseISO(record.fecha);
-      state.calYear = dt.getFullYear();
-      state.calMonth = dt.getMonth();
-
-      try {
-        if (existingId) {
-          await update(ref(db, `magys_citas/${existingId}`), record);
-          showToast("Cita actualizada en la nube", "success");
-        } else {
-          const nuevaRef = push(citasRef);
-          await set(nuevaRef, record);
-          showToast("Cita guardada en la nube", "success");
-        }
-        state.hasPermissionError = false;
-        hideBanner();
-        updateSyncUI();
-      } catch (err) {
-        console.error("Error guardando en Firebase:", err);
-        const isPermission = String(err.code || err.message || "").toUpperCase().includes("PERMISSION_DENIED");
-        if (isPermission) {
-          state.hasPermissionError = true;
-          showBanner(
-            "Firebase rechazó el guardado (PERMISSION_DENIED). Verifica la pestaña Reglas de tu Realtime Database para permitir lectura y escritura en \"magys_citas\". Mientras tanto, la cita se guardó en tu respaldo local."
-          );
-        } else {
-          showToast("Guardado en respaldo local (sin conexión)", "error");
-        }
-
-        if (existingId) {
-          const idx = state.citas.findIndex((c) => c.id === existingId);
-          if (idx !== -1) state.citas[idx] = { ...state.citas[idx], ...record };
-        } else {
-          state.citas.push({ id: `local_${Date.now()}`, ...record });
-        }
-        saveBackup(state.citas);
-        updateSyncUI();
-        renderAll();
+    // ========= NAVEGACIÓN FECHAS =========
+    function selectDateAndSyncCalendar(iso, scrollTop = false) {
+      selectedDate = iso;
+      const d = parseISODate(iso);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      renderAll();
+      if (scrollTop && window.innerWidth <= 640) {
+        document.querySelector(".board-card").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
-    async function toggleEstado(id) {
-      const target = state.citas.find((c) => c.id === id);
-      if (!target) return;
-      const nextEstado = target.estado === "completada" ? "pendiente" : "completada";
-      const updatedAt = new Date().toISOString();
+    document.getElementById("btnPrevDay").addEventListener("click", () => selectDateAndSyncCalendar(addDays(selectedDate, -1)));
+    document.getElementById("btnNextDay").addEventListener("click", () => selectDateAndSyncCalendar(addDays(selectedDate, 1)));
+    document.getElementById("btnGoToday").addEventListener("click", () => selectDateAndSyncCalendar(todayStr));
+    document.getElementById("btnCalToday").addEventListener("click", () => selectDateAndSyncCalendar(todayStr, true));
 
-      try {
-        await update(ref(db, `magys_citas/${id}`), { estado: nextEstado, updatedAt });
-        showToast(nextEstado === "completada" ? "Cita marcada como completada" : "Cita marcada como pendiente", "success");
-      } catch (err) {
-        console.error("Error al cambiar estado:", err);
-        target.estado = nextEstado;
-        target.updatedAt = updatedAt;
-        saveBackup(state.citas);
-        renderAll();
-        showToast("Estado actualizado en respaldo local", "error");
-      }
-    }
-
-    async function deleteAppointment(id) {
-      try {
-        await remove(ref(db, `magys_citas/${id}`));
-        showToast("Cita eliminada", "success");
-      } catch (err) {
-        console.error("Error al eliminar en Firebase:", err);
-        state.citas = state.citas.filter((c) => c.id !== id);
-        saveBackup(state.citas);
-        renderAll();
-        showToast("Eliminada del respaldo local", "error");
-      }
-    }
-
-    /* -------------------- LISTENERS EN TIEMPO REAL FIREBASE -------------------- */
-    onValue(connectedRef, (snapshot) => {
-      const connected = snapshot.val() === true;
-      if (connected && state.wasDisconnected && !state.hasPermissionError) {
-        showToast("Conexión restablecida con Firebase", "success");
-      }
-      state.wasDisconnected = !connected;
-      state.isConnected = connected;
-      updateSyncUI();
+    document.getElementById("btnPrevMonth").addEventListener("click", () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+    document.getElementById("btnNextMonth").addEventListener("click", () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
     });
 
-    onValue(
-      citasRef,
-      (snapshot) => {
-        const data = snapshot.val() || {};
-        state.citas = Object.entries(data).map(([id, item]) => ({
-          id,
-          nombre: item.nombre || "",
-          fecha: item.fecha || todayISO,
-          hora: item.hora || "",
-          tipo: item.tipo || "Otro",
-          estado: item.estado === "completada" ? "completada" : "pendiente",
-          notas: item.notas || "",
-          updatedAt: item.updatedAt || ""
-        }));
-        state.hasPermissionError = false;
-        hideBanner();
-        saveBackup(state.citas);
-        updateSyncUI();
-        renderAll();
-      },
-      (error) => {
-        console.error("Error de lectura en Firebase:", error);
-        const isPermission = String(error.code || error.message || "").toUpperCase().includes("PERMISSION_DENIED");
-        if (isPermission) {
-          state.hasPermissionError = true;
-          showBanner(
-            "Firebase bloqueó la lectura (PERMISSION_DENIED). Ve a tu consola de Firebase → Realtime Database → pestaña Reglas y habilita .read y .write en \"magys_citas\". Mostrando respaldo local."
-          );
-        }
-        state.citas = loadBackup();
-        updateSyncUI();
-        renderAll();
-      }
-    );
-
-    /* -------------------- EVENTOS DE INTERFAZ -------------------- */
-    document.getElementById("btnOpenNew").addEventListener("click", () => openNewModal(state.selectedDate));
-    document.getElementById("btnCloseModal").addEventListener("click", closeAppointmentModal);
-    document.getElementById("btnCancelModal").addEventListener("click", closeAppointmentModal);
-    document.getElementById("btnCloseAlert").addEventListener("click", hideBanner);
-
-    document.getElementById("btnDeleteInsideModal").addEventListener("click", () => {
-      const id = fieldId.value;
-      const cita = state.citas.find((c) => c.id === id);
-      if (!cita) return;
-      closeAppointmentModal();
-      openDeleteModal(cita);
+    document.getElementById("calGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cal-day");
+      if (!btn) return;
+      selectDateAndSyncCalendar(btn.dataset.date, true);
     });
 
-    document.getElementById("btnCancelDelete").addEventListener("click", closeDeleteModal);
-    document.getElementById("btnConfirmDelete").addEventListener("click", async () => {
-      if (!state.pendingDeleteId) return;
-      const id = state.pendingDeleteId;
-      closeDeleteModal();
-      await deleteAppointment(id);
+    document.getElementById("btnSortToggle").addEventListener("click", (e) => {
+      sortDesc = !sortDesc;
+      e.currentTarget.textContent = sortDesc ? "↓ Más tarde arriba" : "↑ Próxima arriba";
+      renderBoard();
     });
 
-    appointmentModal.addEventListener("click", (e) => {
-      if (e.target === appointmentModal) closeAppointmentModal();
-    });
-    deleteModal.addEventListener("click", (e) => {
-      if (e.target === deleteModal) closeDeleteModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeAppointmentModal();
-        closeDeleteModal();
-      }
-    });
-
-    // Chips de servicio
-    document.getElementById("serviceChips").addEventListener("click", (e) => {
-      const chip = e.target.closest(".service-chip");
-      if (!chip) return;
-      fieldTipo.value = chip.dataset.value;
-      syncServiceChips(chip.dataset.value);
-    });
-    fieldTipo.addEventListener("input", () => syncServiceChips(fieldTipo.value));
-
-    // Guardar formulario
-    appointmentForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!fieldNombre.value.trim() || !fieldFecha.value || !fieldTipo.value.trim()) return;
-      const existingId = fieldId.value || null;
-      const payload = {
-        nombre: fieldNombre.value,
-        fecha: fieldFecha.value,
-        hora: fieldHora.value,
-        tipo: fieldTipo.value,
-        estado: fieldEstado.value,
-        notas: fieldNotas.value
-      };
-      closeAppointmentModal();
-      await saveAppointment(payload, existingId);
-    });
-
-    // Delegación de eventos en los renglones del pizarrón
-    boardRows.addEventListener("click", (e) => {
+    // ========= DELEGACIÓN DE EVENTOS DEL PIZARRÓN =========
+    document.getElementById("boardLines").addEventListener("click", (e) => {
       const target = e.target.closest("[data-action]");
       if (!target) return;
       const action = target.dataset.action;
+      const id = target.dataset.id;
+
       if (action === "new-empty") {
-        openNewModal(target.dataset.date);
-      } else if (action === "toggle") {
-        toggleEstado(target.dataset.id);
-      } else if (action === "edit") {
-        const cita = state.citas.find((c) => c.id === target.dataset.id);
-        if (cita) openEditModal(cita);
-      } else if (action === "delete") {
-        const cita = state.citas.find((c) => c.id === target.dataset.id);
-        if (cita) openDeleteModal(cita);
+        openAppointmentModal(null, selectedDate);
+      } else if (action === "edit" && id) {
+        const cita = citas.find((x) => x.id === id);
+        if (cita) openAppointmentModal(cita);
+      } else if (action === "toggle-done" && id) {
+        toggleTerminada(id);
+      } else if (action === "share" && id) {
+        const cita = citas.find((x) => x.id === id);
+        if (cita) openShareModal(cita);
       }
     });
 
-    // Navegación de días en el pizarrón
-    document.getElementById("btnPrevDay").addEventListener("click", () => {
-      state.selectedDate = addDaysISO(state.selectedDate, -1);
-      const dt = parseISO(state.selectedDate);
-      state.calYear = dt.getFullYear();
-      state.calMonth = dt.getMonth();
-      state.viewMode = "day";
-      renderAll();
-    });
+    // ========= MODAL AGREGAR / EDITAR =========
+    const apptBackdrop = document.getElementById("apptModalBackdrop");
+    const apptForm = document.getElementById("apptForm");
+    const inputNombre = document.getElementById("inputNombre");
+    const inputFecha = document.getElementById("inputFecha");
+    const inputTelefono = document.getElementById("inputTelefono");
+    const selectDuracion = document.getElementById("selectDuracion");
+    const inputTipo = document.getElementById("inputTipo");
+    const selectEstado = document.getElementById("selectEstado");
+    const inputNotas = document.getElementById("inputNotas");
+    const durationPreview = document.getElementById("durationPreview");
+    const conflictAlert = document.getElementById("conflictAlert");
+    const btnDeleteAppt = document.getElementById("btnDeleteAppt");
 
-    document.getElementById("btnNextDay").addEventListener("click", () => {
-      state.selectedDate = addDaysISO(state.selectedDate, 1);
-      const dt = parseISO(state.selectedDate);
-      state.calYear = dt.getFullYear();
-      state.calMonth = dt.getMonth();
-      state.viewMode = "day";
-      renderAll();
-    });
+    function updateModalTimePreview() {
+      const hora24 = getTime24FromPicker();
+      const startMins = parseTimeToMinutes(hora24);
+      const dur = Number(selectDuracion.value) || 0;
 
-    function jumpToToday() {
-      const now = new Date();
-      state.selectedDate = toISO(now);
-      state.calYear = now.getFullYear();
-      state.calMonth = now.getMonth();
-      state.viewMode = "day";
-      renderAll();
+      if (dur > 0 && startMins !== null) {
+        durationPreview.textContent = `Horario estimado: ${minutesTo12(startMins)} – ${minutesTo12(startMins + dur)} (${formatDuration(dur)})`;
+      } else if (startMins !== null) {
+        durationPreview.textContent = `Hora seleccionada: ${minutesTo12(startMins)}`;
+      } else {
+        durationPreview.textContent = "";
+      }
+
+      const candidate = {
+        fecha: inputFecha.value,
+        hora: hora24,
+        duracion: dur
+      };
+      const conflicts = getConflictsFor(candidate, editingId);
+
+      if (conflicts.length > 0) {
+        const items = conflicts
+          .map((c) => {
+            const cm = parseTimeToMinutes(c.hora);
+            const cd = Number(c.duracion) || 0;
+            const range =
+              cd > 0
+                ? `de ${minutesTo12(cm)} a ${minutesTo12(cm + cd)} (${formatDurationShort(cd)})`
+                : `a las ${minutesTo12(cm)} (sin duración estimada)`;
+            return `<li><strong>${escapeHtml(c.nombre)}</strong> (${escapeHtml(c.tipo)}) — ${escapeHtml(range)}</li>`;
+          })
+          .join("");
+        conflictAlert.innerHTML = `
+          <strong>⚠ Posible empalme con otra cita activa</strong>
+          <span>Podrías estar ocupada en ese horario (puedes guardar si deseas agendar de todos modos):</span>
+          <ul>${items}</ul>
+        `;
+        conflictAlert.classList.add("visible");
+      } else {
+        conflictAlert.classList.remove("visible");
+        conflictAlert.innerHTML = "";
+      }
     }
 
-    document.getElementById("btnTodayTop").addEventListener("click", jumpToToday);
-    document.getElementById("btnGoTodayCal").addEventListener("click", jumpToToday);
+    function openAppointmentModal(cita = null, prefillDate = selectedDate) {
+      deleteArmed = false;
+      btnDeleteAppt.textContent = "Eliminar";
+      btnDeleteAppt.className = "btn btn-danger-ghost btn-sm";
 
-    // Selector de vista
-    tabDay.addEventListener("click", () => {
-      state.viewMode = "day";
-      renderBoard();
-    });
-    tabAll.addEventListener("click", () => {
-      state.viewMode = "all";
-      renderBoard();
+      if (cita) {
+        editingId = cita.id;
+        document.getElementById("modalTitle").textContent = "Editar cita";
+        inputNombre.value = cita.nombre;
+        inputFecha.value = cita.fecha;
+        inputTelefono.value = cita.telefono || "";
+        setTimePickerFrom24(cita.hora);
+        selectDuracion.value = cita.duracion > 0 ? String(cita.duracion) : "";
+        inputTipo.value = cita.tipo;
+        selectEstado.value = isTerminada(cita) ? "terminada" : "pendiente";
+        inputNotas.value = cita.notas || "";
+        btnDeleteAppt.style.display = "inline-flex";
+      } else {
+        editingId = null;
+        document.getElementById("modalTitle").textContent = "Nueva cita";
+        apptForm.reset();
+        inputFecha.value = prefillDate;
+        setTimePickerFrom24("");
+        selectDuracion.value = "";
+        selectEstado.value = "pendiente";
+        btnDeleteAppt.style.display = "none";
+      }
+
+      updateModalTimePreview();
+      apptBackdrop.classList.add("open");
+      setTimeout(() => inputNombre.focus(), 60);
+    }
+
+    function closeAppointmentModal() {
+      apptBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("btnNewAppt").addEventListener("click", () => openAppointmentModal(null, selectedDate));
+    document.getElementById("btnCloseApptModal").addEventListener("click", closeAppointmentModal);
+    document.getElementById("btnCancelAppt").addEventListener("click", closeAppointmentModal);
+    apptBackdrop.addEventListener("click", (e) => {
+      if (e.target === apptBackdrop) closeAppointmentModal();
     });
 
-    // Buscador rápido
-    searchInput.addEventListener("input", () => {
-      state.searchQuery = searchInput.value;
-      btnClearSearch.classList.toggle("visible", Boolean(state.searchQuery));
-      renderBoard();
-    });
-    btnClearSearch.addEventListener("click", () => {
-      state.searchQuery = "";
-      searchInput.value = "";
-      btnClearSearch.classList.remove("visible");
-      renderBoard();
+    [inputFecha, selectHour, selectMinute, selectDuracion].forEach((el) => {
+      el.addEventListener("change", updateModalTimePreview);
     });
 
-    // Navegación del calendario mensual
-    calendarGrid.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-date]");
-      if (!btn) return;
-      state.selectedDate = btn.dataset.date;
-      const dt = parseISO(state.selectedDate);
-      state.calYear = dt.getFullYear();
-      state.calMonth = dt.getMonth();
-      state.viewMode = "day";
-      renderAll();
-      if (window.innerWidth < 768) {
-        document.getElementById("boardSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("serviceChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      inputTipo.value = chip.dataset.service;
+      inputTipo.focus();
+    });
+
+    apptForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = inputNombre.value.trim();
+      const fecha = inputFecha.value;
+      const tipo = inputTipo.value.trim();
+      if (!nombre || !fecha || !tipo) return;
+
+      const payload = {
+        nombre,
+        fecha,
+        hora: getTime24FromPicker(),
+        duracion: Number(selectDuracion.value) || 0,
+        tipo,
+        telefono: inputTelefono.value.trim(),
+        estado: selectEstado.value === "terminada" ? "terminada" : "pendiente",
+        notas: inputNotas.value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      const saveBtn = document.getElementById("btnSaveAppt");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Guardando...";
+
+      try {
+        if (editingId) {
+          await update(ref(db, `magys_citas/${editingId}`), payload);
+          showToast("Cita actualizada.");
+        } else {
+          const nuevaRef = push(citasRef);
+          await set(nuevaRef, payload);
+          showToast("Cita agendada.");
+        }
+        selectedDate = fecha;
+        const d = parseISODate(fecha);
+        calYear = d.getFullYear();
+        calMonth = d.getMonth();
+        closeAppointmentModal();
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        showToast("Error al guardar en Firebase. Revisa tu conexión.");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Guardar cita";
       }
     });
 
-    document.getElementById("btnPrevMonth").addEventListener("click", () => {
-      state.calMonth -= 1;
-      if (state.calMonth < 0) {
-        state.calMonth = 11;
-        state.calYear -= 1;
+    btnDeleteAppt.addEventListener("click", async () => {
+      if (!editingId) return;
+      if (!deleteArmed) {
+        deleteArmed = true;
+        btnDeleteAppt.textContent = "Confirmar eliminación";
+        btnDeleteAppt.className = "btn btn-danger-solid btn-sm";
+        return;
       }
-      renderCalendar();
+      const deletedCita = citas.find((x) => x.id === editingId);
+      const idToRemove = editingId;
+      try {
+        await remove(ref(db, `magys_citas/${idToRemove}`));
+        closeAppointmentModal();
+        showToast("Cita eliminada.", async () => {
+          if (deletedCita) {
+            const { id, ...rest } = deletedCita;
+            await set(ref(db, `magys_citas/${id}`), rest);
+          }
+        });
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo eliminar la cita.");
+      }
     });
 
-    document.getElementById("btnNextMonth").addEventListener("click", () => {
-      state.calMonth += 1;
-      if (state.calMonth > 11) {
-        state.calMonth = 0;
-        state.calYear += 1;
+    async function toggleTerminada(id) {
+      const cita = citas.find((x) => x.id === id);
+      if (!cita) return;
+      const prev = isTerminada(cita) ? "terminada" : "pendiente";
+      const next = prev === "terminada" ? "pendiente" : "terminada";
+      try {
+        await update(ref(db, `magys_citas/${id}`), {
+          estado: next,
+          updatedAt: new Date().toISOString()
+        });
+        showToast(
+          next === "terminada" ? `Marcada como terminada: ${cita.nombre}` : `Reabierta como pendiente: ${cita.nombre}`,
+          async () => {
+            await update(ref(db, `magys_citas/${id}`), {
+              estado: prev,
+              updatedAt: new Date().toISOString()
+            });
+          }
+        );
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo actualizar el estado.");
       }
-      renderCalendar();
-    });
+    }
 
-    // Exportar respaldo JSON
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(sortCitas(state.citas), null, 2)], {
-        type: "application/json"
-      });
+    // ========= CONFIRMACIÓN: TEXTO, PNG Y PDF =========
+    const shareBackdrop = document.getElementById("shareModalBackdrop");
+    const confirmCanvas = document.getElementById("confirmCanvas");
+    const sharePhoneInput = document.getElementById("sharePhoneInput");
+    const btnSharePdfNative = document.getElementById("btnSharePdfNative");
+
+    function buildConfirmationText(c) {
+      const startMins = parseTimeToMinutes(c.hora);
+      const dur = Number(c.duracion) || 0;
+      const timeStr = startMins === null ? "Por confirmar" : minutesTo12(startMins);
+      const lines = [
+        `✨ *Confirmación de cita — ${SALON_NAME} Salón de Belleza*`,
+        "",
+        `Hola ${c.nombre}, tu cita quedó agendada:`,
+        "",
+        `📅 *Fecha:* ${formatDateLongEs(c.fecha)}`,
+        `🕒 *Hora:* ${timeStr}`
+      ];
+      if (dur > 0 && startMins !== null) {
+        lines.push(`⏱ *Tiempo aprox.:* ${formatDuration(dur)} (termina aprox. ${minutesTo12(startMins + dur)})`);
+      }
+      lines.push(`💅 *Servicio:* ${c.tipo}`);
+      if (c.notas) {
+        lines.push(`📝 *Nota:* ${c.notas}`);
+      }
+      lines.push("");
+      lines.push(`📍 ${SALON_CITY}`);
+      lines.push(`📞 *Tel. / WhatsApp:* ${SALON_PHONE_DISPLAY}`);
+      lines.push("");
+      lines.push("Si necesitas reagendar o cancelar, avísanos con anticipación. ¡Te esperamos!");
+      return lines.join("\n");
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+      const words = String(text || "").split(/\s+/);
+      let line = "";
+      let lines = [];
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+          if (lines.length === maxLines - 1) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      if (words.length > 0 && lines.join(" ").length < String(text).trim().length && lines.length === maxLines) {
+        lines[maxLines - 1] = lines[maxLines - 1].replace(/[.,;:\s]*$/, "") + "…";
+      }
+      lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineHeight));
+      return y + lines.length * lineHeight;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    async function renderConfirmationCanvas(c) {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch {}
+      }
+
+      const W = 1080;
+      const H = 1350;
+      confirmCanvas.width = W;
+      confirmCanvas.height = H;
+      const ctx = confirmCanvas.getContext("2d");
+
+      // Fondo greige cálido
+      ctx.fillStyle = "#E2E3DD";
+      ctx.fillRect(0, 0, W, H);
+
+      // Tarjeta crema mate
+      drawRoundRect(ctx, 56, 56, W - 112, H - 112, 28);
+      ctx.fillStyle = "#F3F2EC";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#C59E48";
+      ctx.stroke();
+
+      // Marco dorado interior fino
+      drawRoundRect(ctx, 78, 78, W - 156, H - 156, 20);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(197, 158, 72, 0.42)";
+      ctx.stroke();
+
+      // Logo continuo + marca centrada
+      ctx.save();
+      ctx.translate(310, 128);
+      ctx.scale(1.08, 1.08);
+      ctx.strokeStyle = "#C59E48";
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke(new Path2D(LOGO_MAIN_PATH));
+      ctx.lineWidth = 2.0;
+      ctx.stroke(new Path2D(LOGO_LIP_PATH));
+      ctx.restore();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#C59E48";
+      ctx.font = "400 76px 'Marcellus', Georgia, serif";
+      ctx.fillText(SALON_NAME, 456, 236);
+
+      ctx.font = "500 22px 'Montserrat', Arial, sans-serif";
+      ctx.fillStyle = "#B6913E";
+      ctx.fillText("S A L Ó N   D E   B E L L E Z A", 459, 276);
+
+      // Línea divisoria superior
+      ctx.textAlign = "center";
+      ctx.beginPath();
+      ctx.moveTo(150, 368);
+      ctx.lineTo(W - 150, 368);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(197, 158, 72, 0.55)";
+      ctx.stroke();
+
+      // Título de tarjeta
+      ctx.fillStyle = "#9F7C2F";
+      ctx.font = "600 24px 'Montserrat', Arial, sans-serif";
+      ctx.fillText("C O N F I R M A C I Ó N   D E   C I T A", W / 2, 424);
+
+      // Nombre de la clienta
+      ctx.fillStyle = "#2C2A24";
+      ctx.font = "400 62px 'Marcellus', Georgia, serif";
+      let y = wrapText(ctx, c.nombre, W / 2, 514, 800, 70, 2);
+
+      // Servicio debajo
+      ctx.fillStyle = "#6C675C";
+      ctx.font = "500 30px 'Montserrat', Arial, sans-serif";
+      y = wrapText(ctx, c.tipo, W / 2, y + 18, 780, 40, 2);
+
+      // Caja central con detalles de fecha y hora
+      const boxTop = Math.max(y + 42, 620);
+      const dur = Number(c.duracion) || 0;
+      const startMins = parseTimeToMinutes(c.hora);
+      const boxHeight = c.notas ? 350 : dur > 0 ? 290 : 245;
+
+      drawRoundRect(ctx, 130, boxTop, W - 260, boxHeight, 22);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(197, 158, 72, 0.38)";
+      ctx.stroke();
+
+      let by = boxTop + 56;
+      ctx.fillStyle = "#9F7C2F";
+      ctx.font = "600 18px 'Montserrat', Arial, sans-serif";
+      ctx.fillText("F E C H A", W / 2, by);
+
+      ctx.fillStyle = "#2C2A24";
+      ctx.font = "400 38px 'Marcellus', Georgia, serif";
+      ctx.fillText(formatDateLongEs(c.fecha), W / 2, by + 46);
+
+      // Separador sutil
+      ctx.beginPath();
+      ctx.moveTo(220, by + 72);
+      ctx.lineTo(W - 220, by + 72);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(197, 158, 72, 0.3)";
+      ctx.stroke();
+
+      by += 116;
+      ctx.fillStyle = "#9F7C2F";
+      ctx.font = "600 18px 'Montserrat', Arial, sans-serif";
+      ctx.fillText("H O R A", W / 2, by);
+
+      ctx.fillStyle = "#C59E48";
+      ctx.font = "400 54px 'Marcellus', Georgia, serif";
+      const timeStr = startMins === null ? "Por confirmar" : minutesTo12(startMins);
+      ctx.fillText(timeStr, W / 2, by + 56);
+
+      by += 86;
+      if (dur > 0 && startMins !== null) {
+        ctx.fillStyle = "#6C675C";
+        ctx.font = "500 23px 'Montserrat', Arial, sans-serif";
+        ctx.fillText(
+          `Tiempo aprox.: ${formatDuration(dur)}  ·  Finaliza aprox. ${minutesTo12(startMins + dur)}`,
+          W / 2,
+          by + 6
+        );
+        by += 44;
+      }
+
+      if (c.notas) {
+        ctx.fillStyle = "#6C675C";
+        ctx.font = "italic 23px 'Montserrat', Arial, sans-serif";
+        wrapText(ctx, `Nota: ${c.notas}`, W / 2, by + 16, 720, 32, 2);
+      }
+
+      // Pie con teléfono del local
+      const footerTop = 1096;
+      ctx.beginPath();
+      ctx.moveTo(150, footerTop);
+      ctx.lineTo(W - 150, footerTop);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(197, 158, 72, 0.45)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#6C675C";
+      ctx.font = "500 23px 'Montserrat', Arial, sans-serif";
+      ctx.fillText(SALON_CITY, W / 2, footerTop + 50);
+
+      ctx.fillStyle = "#9F7C2F";
+      ctx.font = "600 34px 'Montserrat', Arial, sans-serif";
+      ctx.fillText(`Tel. / WhatsApp: ${SALON_PHONE_DISPLAY}`, W / 2, footerTop + 100);
+
+      ctx.fillStyle = "#8C8679";
+      ctx.font = "400 20px 'Montserrat', Arial, sans-serif";
+      ctx.fillText("Si necesitas reagendar, avísanos con anticipación. ¡Te esperamos!", W / 2, footerTop + 146);
+    }
+
+    function canvasToPngBlob(canvas) {
+      return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    }
+
+    // Generador PDF 1.4 puro en JS (sin depender de librerías externas)
+    function buildPdfBlobFromCanvas(canvas) {
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const binStr = atob(dataUrl.split(",")[1]);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        imgBytes[i] = binStr.charCodeAt(i);
+      }
+
+      const pageW = 432;
+      const pageH = Math.round((canvas.height / canvas.width) * pageW);
+      const enc = new TextEncoder();
+      const chunks = [];
+      let len = 0;
+      const offsets = [0];
+
+      const pushRaw = (u8) => { chunks.push(u8); len += u8.length; };
+      const pushStr = (s) => pushRaw(enc.encode(s));
+
+      pushStr("%PDF-1.4\n");
+      pushRaw(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets[1] = len;
+      pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      offsets[2] = len;
+      pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+      offsets[3] = len;
+      pushStr(
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im0 4 0 R >> >> /MediaBox [0 0 ${pageW} ${pageH}] /Contents 5 0 R >>\nendobj\n`
+      );
+
+      offsets[4] = len;
+      pushStr(
+        `4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`
+      );
+      pushRaw(imgBytes);
+      pushStr("\nendstream\nendobj\n");
+
+      const content = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+      offsets[5] = len;
+      pushStr(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+
+      const xrefOffset = len;
+      pushStr("xref\n0 6\n0000000000 65535 f \n");
+      for (let i = 1; i <= 5; i++) {
+        pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+      }
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `magys-citas-respaldo-${todayISO}.json`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
-      showToast("Respaldo JSON descargado", "success");
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function openShareModal(cita) {
+      sharingCita = cita;
+      sharePhoneInput.value = cita.telefono || "";
+      shareBackdrop.classList.add("open");
+      await renderConfirmationCanvas(cita);
+
+      // Mostrar botón Compartir PDF si el dispositivo soporta compartir archivos PDF
+      const testPdf = new File([new Uint8Array([37, 80, 68, 70])], "test.pdf", { type: "application/pdf" });
+      btnSharePdfNative.style.display =
+        navigator.canShare && navigator.canShare({ files: [testPdf] }) ? "inline-flex" : "none";
+    }
+
+    function closeShareModal() {
+      shareBackdrop.classList.remove("open");
+      sharingCita = null;
+    }
+
+    document.getElementById("btnCloseShareModal").addEventListener("click", closeShareModal);
+    shareBackdrop.addEventListener("click", (e) => {
+      if (e.target === shareBackdrop) closeShareModal();
     });
 
-    // Imprimir pizarrón
-    document.getElementById("btnPrintBoard").addEventListener("click", () => window.print());
+    async function copyPngToClipboard() {
+      const blob = await canvasToPngBlob(confirmCanvas);
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        return true;
+      }
+      return false;
+    }
 
-    // Primer pintado inmediato (con respaldo local mientras responde Firebase)
+    document.getElementById("btnShareImgNative").addEventListener("click", async () => {
+      if (!sharingCita) return;
+      const blob = await canvasToPngBlob(confirmCanvas);
+      const fname = `Confirmacion-MAGYS-${slugFile(sharingCita.nombre)}-${sharingCita.fecha}.png`;
+      const file = new File([blob], fname, { type: "image/png" });
+      const text = buildConfirmationText(sharingCita);
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `Confirmación de cita — ${SALON_NAME}`,
+            text
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      // Alternativa en computadora: copiar imagen al portapapeles o descargar
+      try {
+        const ok = await copyPngToClipboard();
+        if (ok) {
+          showToast("Imagen copiada. Pégala en WhatsApp con Ctrl+V.");
+          return;
+        }
+      } catch {}
+      downloadBlob(blob, fname);
+      showToast("Imagen descargada lista para enviar por WhatsApp.");
+    });
+
+    document.getElementById("btnSendWaText").addEventListener("click", () => {
+      if (!sharingCita) return;
+      const text = buildConfirmationText(sharingCita);
+      const phone = normalizeWhatsAppPhone(sharePhoneInput.value);
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("btnCopyImage").addEventListener("click", async () => {
+      if (!sharingCita) return;
+      try {
+        const ok = await copyPngToClipboard();
+        if (ok) {
+          showToast("Imagen copiada al portapapeles.");
+        } else {
+          showToast("Tu navegador no permite copiar imágenes; usa Descargar PNG.");
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo copiar la imagen; usa Descargar PNG.");
+      }
+    });
+
+    document.getElementById("btnCopyText").addEventListener("click", async () => {
+      if (!sharingCita) return;
+      const text = buildConfirmationText(sharingCita);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Texto de confirmación copiado.");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Texto de confirmación copiado.");
+      }
+    });
+
+    document.getElementById("btnDownloadPng").addEventListener("click", async () => {
+      if (!sharingCita) return;
+      const blob = await canvasToPngBlob(confirmCanvas);
+      const fname = `Confirmacion-MAGYS-${slugFile(sharingCita.nombre)}-${sharingCita.fecha}.png`;
+      downloadBlob(blob, fname);
+      showToast("Imagen PNG descargada.");
+    });
+
+    document.getElementById("btnDownloadPdf").addEventListener("click", () => {
+      if (!sharingCita) return;
+      const pdfBlob = buildPdfBlobFromCanvas(confirmCanvas);
+      const fname = `Confirmacion-MAGYS-${slugFile(sharingCita.nombre)}-${sharingCita.fecha}.pdf`;
+      downloadBlob(pdfBlob, fname);
+      showToast("PDF de confirmación descargado.");
+    });
+
+    btnSharePdfNative.addEventListener("click", async () => {
+      if (!sharingCita) return;
+      const pdfBlob = buildPdfBlobFromCanvas(confirmCanvas);
+      const fname = `Confirmacion-MAGYS-${slugFile(sharingCita.nombre)}-${sharingCita.fecha}.pdf`;
+      const file = new File([pdfBlob], fname, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `Confirmación de cita — ${SALON_NAME}`,
+            text: buildConfirmationText(sharingCita)
+          });
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            downloadBlob(pdfBlob, fname);
+            showToast("PDF descargado.");
+          }
+        }
+      }
+    });
+
+    // Cerrar modales con Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAppointmentModal();
+        closeShareModal();
+      }
+    });
+
+    // Render inicial inmediato con respaldo local mientras responde Firebase
     renderAll();
   </script>
 </body>
